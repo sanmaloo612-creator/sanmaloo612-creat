@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<schema:ItemList xmlns:schema="https://schema.org/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schema.org/ https://sanmaloo612.github.io/demcare-metadata-schema/schema/demcare.xsd">
+  <schema:name xml:lang="ko">DEMCARE 샘플 레코드 — 종로구치매안심센터 (시설)</schema:name>
+  <schema:description xml:lang="ko">치매 보호자 지원 정보 메타데이터 스키마(DEMCARE)의 단일 레코드 예시. 이 문서는 schema/demcare.xsd 에 대해 유효성 검증됨.</schema:description>
+  <schema:itemListElement>
+    <schema:ListItem>
+      <schema:position>3</schema:position>
+      <schema:item>
+        <schema:LocalBusiness>
+          <schema:additionalType>Facility</schema:additionalType>
+          <schema:name xml:lang="ko">서울특별시 종로구치매안심센터</schema:name>
+          <schema:publisher>
+            <schema:GovernmentOrganization>
+              <schema:name xml:lang="ko">서울특별시 종로구</schema:name>
+              <schema:parentOrganization>
+                <schema:Organization>
+                  <schema:name xml:lang="ko">보건복지부</schema:name>
+                </schema:Organization>
+              </schema:parentOrganization>
+            </schema:GovernmentOrganization>
+          </schema:publisher>
+          <schema:dateModified>2024-03-01</schema:dateModified>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">dementiaType</schema:name>
+              <schema:propertyID>http://purl.obolibrary.org/obo/DOID_1059</schema:propertyID>
+              <schema:value>DOID:1059</schema:value>
+              <schema:valueReference xml:lang="ko">치매 유형 전반</schema:valueReference>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>AllStages</schema:value>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:audience>
+            <schema:Audience>
+              <schema:audienceType>Caregiver</schema:audienceType>
+            </schema:Audience>
+          </schema:audience>
+          <schema:audience>
+            <schema:Audience>
+              <schema:audienceType>Patient</schema:audienceType>
+            </schema:Audience>
+          </schema:audience>
+          <schema:audience>
+            <schema:Audience>
+              <schema:audienceType>GeneralPublic</schema:audienceType>
+            </schema:Audience>
+          </schema:audience>
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>Counseling</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>CognitiveTraining</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>ShortTermCare</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>PsychologicalSupport</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>FacilityInformation</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <schema:address>
+            <schema:PostalAddress>
+              <schema:streetAddress xml:lang="ko">삼봉로 43 (종로구보건소 내)</schema:streetAddress>
+              <schema:addressLocality xml:lang="ko">종로구</schema:addressLocality>
+              <schema:addressRegion xml:lang="ko">서울특별시</schema:addressRegion>
+              <schema:postalCode>03153</schema:postalCode>
+              <schema:addressCountry>KR</schema:addressCountry>
+            </schema:PostalAddress>
+          </schema:address>
+          <schema:openingHours>Mo-Fr 09:00-18:00</schema:openingHours>
+          <schema:eligibility xml:lang="ko">종로구 거주 치매 환자 및 보호자; 조기검진은 만 60세 이상 누구나</schema:eligibility>
+          <schema:priceSpecification>
+            <schema:PriceSpecification>
+              <schema:price>0</schema:price>
+              <schema:priceCurrency>KRW</schema:priceCurrency>
+              <schema:description xml:lang="ko">Free (무료 — 공공 서비스)</schema:description>
+            </schema:PriceSpecification>
+          </schema:priceSpecification>
+          <!-- 요소 13: 긴급 대응 지침 -->
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">emergencyGuidance</schema:name>
+              <schema:propertyID>WanderingResponse</schema:propertyID>
+              <schema:value xml:lang="ko">배회 대응</schema:value>
+              <schema:description xml:lang="ko">치매안심센터 긴급콜 연계</schema:description>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">emergencyGuidance</schema:name>
+              <schema:propertyID>MissingPerson</schema:propertyID>
+              <schema:value xml:lang="ko">실종 신고</schema:value>
+              <schema:description xml:lang="ko">경찰청 182 연계</schema:description>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://ansim.nid.or.kr</schema:url>
+              <schema:name xml:lang="ko">중앙치매센터 치매안심센터 찾기</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://longtermcare.or.kr</schema:url>
+              <schema:name xml:lang="ko">장기요양보험 신청</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+        </schema:LocalBusiness>
+      </schema:item>
+    </schema:ListItem>
+  </schema:itemListElement>
+</schema:ItemList>

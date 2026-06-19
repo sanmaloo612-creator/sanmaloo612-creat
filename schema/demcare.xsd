@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ================================================================
+  DEMCARE Metadata Schema — XML Schema Definition (XSD)
+  치매 보호자 지원 정보 메타데이터 스키마
+
+  Author: 최재식 (성균관대학교 문헌정보학과, 2025713944)
+  Course supervisor feedback by: 오상희
+  Version: Final (integrates Draft 1-4 feedback)
+  Vocabulary base: schema.org (https://schema.org/)
+
+  DESIGN INTENT (overall):
+  This schema deliberately reuses schema.org terms wherever an exact
+  match exists, rather than minting a parallel domain-specific
+  namespace. Domain-specific semantics that schema.org does not
+  natively carry (e.g. dementia type, care stage, emergency response
+  guidance) are expressed through schema:additionalProperty /
+  schema:PropertyValue pairs, following the schema.org-recommended
+  extension pattern. This keeps every element consumable by generic
+  schema.org parsers (e.g. search engines, Google's structured data
+  tooling) while still allowing strict, domain-aware validation here
+  via XSD. See the "Relevant metadata standards" section of the
+  project website for the full rationale.
+  ================================================================
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:schema="https://schema.org/"
+           targetNamespace="https://schema.org/"
+           xmlns="https://schema.org/"
+           elementFormDefault="qualified">
+
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+             schemaLocation="xml.xsd"/>
+
+  <xs:annotation>
+    <xs:documentation xml:lang="ko">
+      DEMCARE 메타데이터 스키마는 치매 환자 보호자(가족 돌봄자)가 필요한 정보,
+      서비스, 시설, 자조모임 등의 자원을 발견하고 평가할 수 있도록 설계된
+      도메인 특화 메타데이터 스키마이다. schema.org 어휘를 기반으로 하며,
+      루트 요소는 schema:ItemList로, 그 안에 (1) 스키마가 사용하는 속성의
+      정의 목록(schema:about/schema:DefinedTermSet)과 (2) 실제 리소스
+      레코드 목록(schema:itemListElement)이 함께 담긴다.
+    </xs:documentation>
+    <xs:documentation xml:lang="en">
+      The DEMCARE metadata schema describes information, services,
+      facilities, and support-group resources for family caregivers of
+      people with dementia. It is built on schema.org vocabulary. The
+      root element is schema:ItemList, which carries both (1) a
+      machine-readable definition list of the properties this schema
+      uses (schema:about/schema:DefinedTermSet) and (2) the actual
+      resource records (schema:itemListElement).
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- ============================================================
+       0. Generic building blocks
+       DESIGN INTENT: schema.org properties are reused as-is, so we
+       define a small set of generic, reusable content models
+       (multilingual string, term-set, property-value) instead of
+       one bespoke type per element. This mirrors how schema.org
+       itself is meant to be extended, and keeps the XSD from
+       ballooning into 15 near-duplicate type definitions.
+  ============================================================ -->
+
+  <xs:complexType name="MultilingualString" mixed="true">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        xml:lang 속성을 가질 수 있는 자유 텍스트 요소를 위한 공통 타입.
+        제목, 설명, 주소 구성요소 등 다국어가 필요한 대부분의 단순 텍스트
+        요소에 재사용된다.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:attribute ref="xml:lang" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="DefinedTerm">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        통제 어휘(controlled vocabulary) 또는 속성 정의 항목. termCode는
+        코드값/식별자, name은 사람이 읽을 수 있는 라벨이다. 속성 정의로
+        쓰일 때는 inDefinedTermSet(이 항목이 매핑되는 schema.org 속성),
+        description(정의), value(필수/권장 여부 및 반복 가능성),
+        suggestedAnswer(통제 어휘 목록, 재귀적 DefinedTermSet)를 추가로
+        가질 수 있다. 단순 어휘 항목으로 쓰일 때는 termCode/name만
+        사용한다.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="termCode" type="xs:string"/>
+      <xs:element name="name" type="schema:MultilingualString"/>
+      <xs:element name="inDefinedTermSet" type="xs:string" minOccurs="0"/>
+      <xs:element name="description" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="value" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="suggestedAnswer" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="DefinedTermSet" type="schema:DefinedTermSet"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="DefinedTerm" type="schema:DefinedTerm"/>
+
+  <xs:complexType name="hasDefinedTermWrapper">
+    <xs:sequence>
+      <xs:element ref="schema:DefinedTerm"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DefinedTermSet">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        통제 어휘 집합 또는 속성 정의 집합. hasDefinedTerm을 반복하여
+        목록을 구성한다. 요소 정의 목록(상위 about)과 개별 속성의
+        값 어휘 목록(suggestedAnswer) 두 가지 맥락에서 재사용된다.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="hasDefinedTerm" type="schema:hasDefinedTermWrapper" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PropertyValue">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        DESIGN INTENT: 이 타입은 demcare 도메인 특화 속성
+        (dementiaType, careStage, emergencyGuidance, relationshipType)
+        을 schema.org의 표준 확장 패턴인 additionalProperty/PropertyValue
+        로 구조화하기 위한 그릇이다. name이 속성명(예: dementiaType),
+        propertyID가 값 표준 URI 또는 통제 코드(예: DOID URI),
+        value가 실제 값, valueReference/description이 인간 가독 설명이다.
+        교수 피드백에 따라, 질병 코드(예: DOID)는 propertyID/value에
+        값으로만 기재하며 네임스페이스로 취급하지 않는다.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="schema:MultilingualString"/>
+      <xs:element name="propertyID" type="xs:string" minOccurs="0"/>
+      <xs:element name="value" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="valueReference" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="description" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="url" type="xs:anyURI" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="additionalPropertyWrapper">
+    <xs:sequence>
+      <xs:element name="PropertyValue" type="schema:PropertyValue"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ============================================================
+       1. Organization / publisher building blocks
+  ============================================================ -->
+
+  <xs:complexType name="OrganizationType">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        발행/운영 기관. parentOrganization을 통해 상급 기관(예: 보건복지부)을
+        재귀적으로 표현할 수 있다.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="schema:MultilingualString"/>
+      <xs:element name="description" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="parentOrganization" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Organization" type="schema:OrganizationType"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="member" type="schema:memberWrapper" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="publisherWrapper">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        요소 3 (발행 기관). Organization 또는 GovernmentOrganization 중
+        하나가 올 수 있다 — 공공기관 여부를 구분해 표현하기 위함.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:choice>
+      <xs:element name="Organization" type="schema:OrganizationType"/>
+      <xs:element name="GovernmentOrganization" type="schema:OrganizationType"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- ============================================================
+       2. Member / role building blocks (Element 14)
+  ============================================================ -->
+
+  <xs:complexType name="OrganizationRoleType">
+    <xs:sequence>
+      <xs:element name="roleName" type="xs:string"/>
+      <xs:element name="description" type="schema:MultilingualString" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="memberWrapper">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        요소 14 (네트워크 구성원). SupportGroup 유형 리소스에서만 사용을
+        권장한다. 구성원은 OrganizationRole(역할 기술)로 표현하거나,
+        하위 Organization을 한 단계 더 두어 그룹화할 수 있다.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:choice>
+      <xs:element name="OrganizationRole" type="schema:OrganizationRoleType"/>
+      <xs:element name="Organization" type="schema:OrganizationType"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- ============================================================
+       3. Address / opening hours (Elements 9-10)
+  ============================================================ -->
+
+  <xs:complexType name="PostalAddressType">
+    <xs:sequence>
+      <xs:element name="streetAddress" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="addressLocality" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="addressRegion" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="postalCode" type="xs:string" minOccurs="0"/>
+      <xs:element name="addressCountry" type="xs:string" minOccurs="0"/>
+      <xs:element name="description" type="schema:MultilingualString" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addressWrapper" mixed="true">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        요소 9 (시설 주소). Facility/PublicService 유형에는 조건부 필수.
+        온라인 전용 리소스의 경우 구조화된 PostalAddress 대신 자유 텍스트
+        ("해당 없음" 등)를 직접 넣는 것도 허용한다 (mixed content).
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence minOccurs="0">
+      <xs:element name="PostalAddress" type="schema:PostalAddressType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute ref="xml:lang" use="optional"/>
+  </xs:complexType>
+
+  <!-- ============================================================
+       4. Audience / Service (Elements 7-8)
+  ============================================================ -->
+
+  <xs:complexType name="AudienceType">
+    <xs:sequence>
+      <xs:element name="audienceType" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="audienceWrapper">
+    <xs:sequence>
+      <xs:element name="Audience" type="schema:AudienceType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ServiceType">
+    <xs:sequence>
+      <xs:element name="serviceType" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="availableServiceWrapper">
+    <xs:sequence>
+      <xs:element name="Service" type="schema:ServiceType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ============================================================
+       5. Price specification (Element 12)
+       DESIGN INTENT: per supervisor feedback, PriceSpecification must
+       be instantiated as a class under the priceSpecification
+       property, not flattened into a scalar value.
+  ============================================================ -->
+
+  <xs:complexType name="PriceSpecificationType">
+    <xs:sequence>
+      <xs:element name="price" type="xs:decimal"/>
+      <xs:element name="priceCurrency" type="xs:string"/>
+      <xs:element name="description" type="schema:MultilingualString" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="priceSpecificationWrapper">
+    <xs:sequence>
+      <xs:element name="PriceSpecification" type="schema:PriceSpecificationType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ============================================================
+       6. Related resource (Element 15)
+  ============================================================ -->
+
+  <xs:complexType name="RelatedResourceType">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        요소 15 (연관 리소스). url, name과 관계 유형을 나타내는
+        additionalProperty(name=relationshipType)를 가질 수 있다.
+        WebSite, WebPage, LocalBusiness, MedicalTest 등 schema.org의
+        다양한 구체 타입이 isRelatedTo 아래 올 수 있으므로, 이 타입은
+        가장 흔한 필드(url, name, additionalProperty)만 강제하고
+        나머지는 any로 열어둔다.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="url" type="xs:anyURI" minOccurs="0"/>
+      <xs:element name="name" type="schema:MultilingualString" minOccurs="0"/>
+      <xs:element name="additionalProperty" type="schema:additionalPropertyWrapper" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:any namespace="##other" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="isRelatedToWrapper">
+    <xs:choice>
+      <xs:element name="WebSite" type="schema:RelatedResourceType"/>
+      <xs:element name="WebPage" type="schema:RelatedResourceType"/>
+      <xs:element name="LocalBusiness" type="schema:RelatedResourceType"/>
+      <xs:element name="MedicalTest" type="schema:RelatedResourceType"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <!-- ============================================================
+       7. The resource record itself (Elements 1-15 combined)
+       DESIGN INTENT: record-level type shared by all four top-level
+       schema.org types used in sample records (WebSite,
+       GovernmentService, LocalBusiness, Organization). The four
+       sample records do not all place elements in the same relative
+       order (e.g. emergencyGuidance's additionalProperty sometimes
+       appears after priceSpecification, sometimes before), because
+       authors followed the *logical* element order from the data
+       dictionary rather than a strict positional grammar. Modeling
+       this faithfully calls for xs:choice/maxOccurs="unbounded"
+       rather than xs:sequence: any element from the model may appear
+       any number of times in any order. True cardinality rules
+       (Mandatory/Recommended/Optional, repeatable or not, as defined
+       in the data dictionary on the project website) are therefore
+       enforced editorially and via the worked examples, not by
+       positional XSD constraints — this is the standard trade-off
+       when validating loosely-ordered, richly-nested schema.org-style
+       records with XSD instead of a schema language built for
+       unordered content (e.g. RELAX NG or Schematron).
+  ============================================================ -->
+
+  <xs:complexType name="ResourceContentType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <!-- Element 1: resource type — Mandatory, repeatable -->
+      <xs:element name="additionalType" type="xs:string"/>
+
+      <!-- Element 2: title — Mandatory, repeatable -->
+      <xs:element name="name" type="schema:MultilingualString"/>
+
+      <!-- Element 3: publisher — Mandatory, repeatable -->
+      <xs:element name="publisher" type="schema:publisherWrapper"/>
+
+      <!-- Element 4: date published / modified — Recommended -->
+      <xs:element name="datePublished" type="xs:string"/>
+      <xs:element name="dateModified" type="xs:string"/>
+
+      <!-- Elements 5/6/13/15 (dementiaType, careStage, emergencyGuidance, relationshipType)
+           are all carried as repeated additionalProperty/PropertyValue pairs rather than
+           as separate named elements — see PropertyValue's design-intent note above. -->
+      <xs:element name="additionalProperty" type="schema:additionalPropertyWrapper"/>
+
+      <!-- Element 7: audience — Mandatory, repeatable -->
+      <xs:element name="audience" type="schema:audienceWrapper"/>
+
+      <!-- Element 8: available service type — Recommended, repeatable -->
+      <xs:element name="availableService" type="schema:availableServiceWrapper"/>
+
+      <!-- Element 9: address — conditionally mandatory -->
+      <xs:element name="address" type="schema:addressWrapper"/>
+
+      <!-- Element 10: opening hours — conditionally recommended, repeatable -->
+      <xs:element name="openingHours" type="xs:string"/>
+
+      <!-- Element 11: eligibility — Recommended -->
+      <xs:element name="eligibility" type="schema:MultilingualString"/>
+
+      <!-- Element 12: price specification — Recommended -->
+      <xs:element name="priceSpecification" type="schema:priceSpecificationWrapper"/>
+
+      <!-- Element 14: network member — conditionally recommended (SupportGroup), repeatable -->
+      <xs:element name="member" type="schema:memberWrapper"/>
+
+      <!-- Element 15: related resource — Optional, repeatable -->
+      <xs:element name="isRelatedTo" type="schema:isRelatedToWrapper"/>
+
+      <!-- free-text description some records carry alongside structured fields -->
+      <xs:element name="description" type="schema:MultilingualString"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <xs:complexType name="itemWrapper">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        schema:item의 자식으로 올 수 있는 4가지 최상위 타입.
+        WebSite(온라인 정보 플랫폼), GovernmentService(공공 서비스),
+        LocalBusiness(물리적 시설), Organization(자조모임 등 단체) 중
+        리소스의 성격에 맞는 하나를 선택해 사용한다.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:choice>
+      <xs:element name="WebSite" type="schema:ResourceContentType"/>
+      <xs:element name="GovernmentService" type="schema:ResourceContentType"/>
+      <xs:element name="LocalBusiness" type="schema:ResourceContentType"/>
+      <xs:element name="Organization" type="schema:ResourceContentType"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <xs:complexType name="ListItemType">
+    <xs:sequence>
+      <xs:element name="position" type="xs:positiveInteger"/>
+      <xs:element name="item" type="schema:itemWrapper"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="itemListElementWrapper">
+    <xs:sequence>
+      <xs:element name="ListItem" type="schema:ListItemType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ============================================================
+       8. Schema-level property/vocabulary definitions
+       (schema:about / schema:DefinedTermSet block — the
+       machine-readable mirror of the human-readable data dictionary)
+  ============================================================ -->
+
+  <xs:complexType name="aboutWrapper">
+    <xs:sequence>
+      <xs:element name="DefinedTermSet" type="schema:DefinedTermSet"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ============================================================
+       9. Root element
+  ============================================================ -->
+
+  <xs:element name="ItemList">
+    <xs:annotation>
+      <xs:documentation xml:lang="ko">
+        DEMCARE 스키마 문서의 루트 요소. name/description으로 스키마
+        전체를 설명하고, about에 속성 정의 목록을, itemListElement에
+        실제 리소스 레코드들을 담는다.
+      </xs:documentation>
+      <xs:documentation xml:lang="en">
+        Root element of a DEMCARE schema document. Carries a
+        human-readable name/description for the schema as a whole,
+        a machine-readable property-definition list under "about",
+        and the actual resource records under "itemListElement".
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="name" type="schema:MultilingualString"/>
+        <xs:element name="description" type="schema:MultilingualString"/>
+        <xs:element name="about" type="schema:aboutWrapper" minOccurs="0"/>
+        <xs:element name="itemListElement" type="schema:itemListElementWrapper" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

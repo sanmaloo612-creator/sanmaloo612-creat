@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMCARE 메타데이터 스키마 — 치매 보호자 지원 정보 자원 기술 표준</title>
+<meta name="description" content="치매 환자 가족 돌봄자를 위한 정보·서비스·시설 자원을 기술하는 DEMCARE 메타데이터 스키마. Schema.org 기반, XSD 검증 포함.">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Pretendard Variable';
+  src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations');
+  font-weight: 45 920;
+}
+</style>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============================================================
+       SIDEBAR NAVIGATION
+  ============================================================ -->
+  <nav class="sidebar" aria-label="섹션 내비게이션">
+    <a href="#top" class="brand">DEMCARE</a>
+    <span class="brand-sub">치매 보호자 지원 정보 메타데이터 스키마</span>
+
+    <div class="nav-group">
+      <a href="#narrative" class="nav-link"><span class="tag">a</span> 개요 서술 (Opening Narrative)</a>
+      <a href="#standards" class="nav-link"><span class="tag">b</span> 관련 메타데이터 표준</a>
+      <a href="#vocabulary" class="nav-link"><span class="tag">c</span> 어휘 명세 (개요표·데이터 딕셔너리)</a>
+      <a href="#xsd" class="nav-link"><span class="tag">d</span> XSD 파일</a>
+      <a href="#samples" class="nav-link"><span class="tag">e</span> 샘플 XML 레코드</a>
+    </div>
+
+    <div class="sidebar-meta">
+      최종 통합본 (Draft 1–4 반영)
+    </div>
+
+    <div class="sidebar-links">
+      <a class="pill-link" href="schema/demcare.xsd" download>⬇ demcare.xsd</a>
+      <a class="pill-link" href="schema/demcare_full.xml" download>⬇ 전체 스키마 XML</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="top">
+
+    <header class="hero">
+      <span class="hero-eyebrow">Metadata Schema · Final Integration</span>
+      <h1>DEMCARE: 치매 보호자 지원 정보<br>메타데이터 스키마</h1>
+      <p class="lede">
+        치매 환자를 돌보는 가족 돌봄자가 흩어진 정보·서비스·시설·자조모임 자원을
+        진행 단계와 필요에 맞게 발견할 수 있도록 설계된 도메인 특화 메타데이터 스키마입니다.
+        Schema.org 어휘를 기반으로 하며, 15개 요소 전체가 XSD로 검증됩니다.
+      </p>
+      <div class="meta-row">
+        <span><strong>기반 어휘</strong> · Schema.org</span>
+        <span><strong>요소 수</strong> · 15개</span>
+        <span><strong>샘플 레코드</strong> · 3건 (XSD 검증 통과)</span>
+        <span><strong>버전</strong> · Final (Draft 1–4 통합)</span>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         (a) OPENING NARRATIVE
+    ============================================================ -->
+    <section class="block" id="narrative">
+      <div class="block-head">
+        <span class="block-num">SECTION A</span>
+        <h2>개요 서술 (Opening Narrative)</h2>
+        <p class="dek">도메인의 메타데이터 역사, 의도된 사용자, 개발 경과, 스키마를 이해하기 위한 이론적 배경을 다룹니다.</p>
+      </div>
+
+      <div class="prose">
+        <h3>도메인 안의 메타데이터: 의료 기록에서 돌봄 내비게이션으로</h3>
+        <p>
+          치매라는 주제 영역에서 메타데이터가 가장 먼저, 그리고 가장 정교하게 발전한 자리는
+          임상 의료 데이터였습니다. 초기증상, 인지 평가 점수(MMSE, CDR 등), 뇌 영상, 바이오마커,
+          유전정보와 같은 진단·연구용 데이터를 표준화하여 질병을 체계적으로 관리하려는
+          노력은 의료진과 임상연구자의 워크플로우 안에서 오랫동안 누적되어 왔습니다.
+          여기에 더해 환자의 일상생활 수행능력(ADL), 투약 및 부작용 이력, 행동심리증상(BPSD),
+          그리고 보호자의 돌봄 일지 같은 종단적 기록까지 포괄하면, 치매 도메인의 메타데이터는
+          단순한 서지 기술을 넘어 한 사람의 질병 경과 전체를 다학제적으로 추적하는 도구로
+          기능해 왔다고 할 수 있습니다.
+        </p>
+        <p>
+          그런데 이렇게 정교화된 임상·연구 중심 메타데이터 전통은 한 가지 사용자 집단,
+          즉 매일 환자를 직접 돌보는 가족 보호자의 정보 탐색 경험을 충분히 다루지 않습니다.
+          보호자가 마주하는 질문은 "이 환자의 CDR 점수가 무엇인가"가 아니라 "지금 우리 상황에
+          맞는 도움을 어디서, 어떻게 받을 수 있는가"에 가깝습니다. 이 도움은 정부 포털의
+          정보 페이지일 수도, 동네 치매안심센터의 프로그램일 수도, 같은 처지의 보호자들이
+          모이는 자조모임일 수도 있습니다. 이런 자원들은 의료기관, 지방자치단체, 비영리
+          단체, 민간 플랫폼 등 서로 다른 발행 주체에 의해 분산되어 있고, 일관된 기술
+          방식 없이 존재합니다. DEMCARE 스키마는 바로 이 간극, 즉 임상 데이터 표준이
+          다루지 않는 "돌봄 내비게이션" 영역을 메타데이터로 채우려는 시도입니다.
+        </p>
+
+        <h3>의도된 사용자</h3>
+        <p>
+          본 스키마가 가정하는 이해관계자는 치매 돌봄 환경을 구성하는 여러 행위자로,
+          좁게는 의료진과 임상연구자, IT 시스템 개발자, 그리고 환자 및 보호자를 포함합니다.
+          다만 15개 요소와 통제 어휘를 실제로 설계하는 과정에서는, 위 이해관계자 중에서도
+          정보 탐색의 실질적 빈도와 절박성이 가장 높은 <strong>가족 보호자</strong>를
+          1차 사용자로 좁혀 설계의 무게중심을 두었습니다. 의료진·연구자·개발자가 이
+          스키마를 사용한다면, 그것은 보호자에게 노출될 자원 목록을 구축·검증·시스템에
+          통합하는 역할로 참여하는 것에 가깝습니다. 이 위계는 schema:audience 요소의
+          통제 어휘 구성(Caregiver를 필수 1순위로, Patient·CareProfessional·
+          MedicalProfessional·GeneralPublic·LegalProfessional을 그다음으로)에도
+          반영되어 있습니다.
+        </p>
+
+        <h3>개발 경과 (Draft 1 → Draft 4 → 최종 통합)</h3>
+        <p>
+          스키마는 네 단계의 초안을 거치며 발전했습니다. Draft 1–2 단계에서는 위에서
+          서술한 도메인 역사와 사용자 분석을 바탕으로 10개의 예시 자원(치매 정보 포털,
+          치매안심센터 프로그램, 자조모임, 법률 정보 자료 등)을 수집하고 이를 기술하기
+          위해 필요한 속성을 추출했습니다. Draft 3에서는 이 분석을 15개 메타데이터
+          요소로 구체화하고, 기존 표준(Dublin Core, Schema.org, vCard Ontology, FOAF)의
+          요소를 재사용하거나 필요한 경우 도메인 신규 요소(당시 <code>demcare:</code>
+          네임스페이스)를 정의하여 전체 개요표와 데이터 딕셔너리를 완성했습니다.
+        </p>
+        <p>
+          최종 통합 단계에서는 한 가지 더 근본적인 설계 결정을 내렸습니다. Draft 3/4가
+          유지했던 6개 네임스페이스 혼용 구조(<code>demcare:</code>, <code>dc:</code>,
+          <code>doid:</code>, <code>schema:</code>, <code>vcard:</code>,
+          <code>foaf:</code>)를 <strong>Schema.org 단일 어휘</strong>로 통합한 것입니다.
+          그 이유와 구체적인 매핑 방식은 다음 섹션(b)에서 다룹니다. 이 통합을 거치며
+          XSD를 통한 구조적 검증이 가능한 형태로 스키마가 최종 고정되었습니다.
+        </p>
+
+        <h3>이론적 배경: 왜 '단계'가 구조를 결정하는가</h3>
+        <p>
+          DEMCARE 스키마를 이해하는 데 필요한 핵심 전제는, 치매가 정적인 상태가 아니라
+          <strong>진행성 질환</strong>이라는 점입니다. 환자가 경도인지장애에서 중증
+          치매로 진행함에 따라 보호자에게 필요한 정보와 서비스의 성격도 함께 달라집니다.
+          초기에는 정보 탐색과 법률·재정 준비(성년후견, 장기요양보험 신청)가 중요하고,
+          중기에는 인지훈련과 단기보호 서비스가, 말기에는 전적인 돌봄과 의료적 대응이
+          중심이 됩니다. 이 진행성을 메타데이터 구조에 반영하기 위해 스키마는 두 개의
+          축을 둡니다: 의학적 분류축(요소 5, dementiaType)과 돌봄 단계축(요소 6,
+          careStage)입니다. 후자는 아래와 같은 5단계로 통제되며, 이 단계 구분은
+          요소 11(이용 자격)의 장기요양등급, 요소 13(긴급 대응 지침)의 상황별 분기,
+          요소 15(연관 리소스)의 NextStageResource 관계 유형 전반에 걸쳐 일관되게
+          참조되는 스키마의 척추 역할을 합니다.
+        </p>
+
+        <div class="stage-rail">
+          <div class="stage-track" id="stage-rail-mount">
+            
+        <div class="stage">
+          <div class="stage-dot"></div>
+          <span class="stage-code">PreDementia</span>
+          <div class="stage-label">경도인지장애 / 전단계</div>
+          <div class="stage-sub">CDR 0.5</div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot"></div>
+          <span class="stage-code">EarlyStage</span>
+          <div class="stage-label">경증 치매</div>
+          <div class="stage-sub">CDR 1</div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot"></div>
+          <span class="stage-code">MiddleStage</span>
+          <div class="stage-label">중등도 치매</div>
+          <div class="stage-sub">CDR 2</div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot"></div>
+          <span class="stage-code">LateStage</span>
+          <div class="stage-label">중증 치매</div>
+          <div class="stage-sub">CDR 3</div>
+        </div>
+        <div class="stage">
+          <div class="stage-dot"></div>
+          <span class="stage-code">AllStages</span>
+          <div class="stage-label">전 단계 공통</div>
+          <div class="stage-sub">전 단계</div>
+        </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>설계 원칙 요약 ·</strong> DEMCARE는 새 어휘를 만드는 대신, 기존
+          표준의 재사용 가능한 확장 지점(특히 schema:additionalProperty)을 통해
+          도메인 의미를 표현합니다. 이는 "왜 처음부터 새 네임스페이스를 만들지
+          않았는가"라는 질문에 대한 답이기도 합니다 — 다음 섹션에서 이어집니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         (b) RELEVANT METADATA STANDARDS
+    ============================================================ -->
+    <section class="block" id="standards">
+      <div class="block-head">
+        <span class="block-num">SECTION B</span>
+        <h2>관련 메타데이터 표준</h2>
+        <p class="dek">스키마가 사용·구현한 기존 메타데이터 표준과 각각을 선택한 이유를 설명합니다.</p>
+      </div>
+
+      <div class="prose">
+        <p>
+          Draft 3까지의 DEMCARE 스키마는 여섯 개 네임스페이스 — 자체 정의한
+          <code>demcare:</code>, 그리고 <code>dc:</code>(Dublin Core),
+          <code>doid:</code>(Disease Ontology), <code>schema:</code>(Schema.org),
+          <code>vcard:</code>(vCard Ontology), <code>foaf:</code>(FOAF) — 를
+          혼용하는 구조였습니다. 각 표준은 의미상 가장 적합한 자리에서 채택되었지만,
+          여섯 개 네임스페이스가 하나의 레코드 안에 공존하면 다음 두 가지 실용적
+          문제가 발생합니다: (1) 일반 검색엔진이나 구조화 데이터 파서가 인식할 수
+          있는 어휘가 schema.org 하나뿐이라는 점에서 나머지 다섯 네임스페이스는
+          사실상 우리만 읽을 수 있는 의미가 되고, (2) 서로 다른 스키마 언어(OWL
+          클래스, Dublin Core 평면 속성, vCard 구조, FOAF 관계)가 뒤섞이면 단일
+          XSD로 구조를 강제하기가 어려워집니다. 이런 이유로 최종 통합본은
+          <strong>Schema.org 단일 어휘</strong>로 수렴했고, 아래는 그 매핑 논리와
+          채택 근거입니다.
+        </p>
+      </div>
+
+      <div class="standards-grid">
+        <div class="standard-card">
+          <div class="std-name">schema.org</div>
+          <div class="std-full">Schema.org Vocabulary</div>
+          <p>
+            최종 스키마의 단일 기반 어휘. 검색엔진과 구조화 데이터 생태계에서
+            가장 널리 소비되는 어휘이며, <code>additionalProperty</code> /
+            <code>PropertyValue</code> 확장 패턴을 통해 도메인 특화 의미
+            (치매 유형, 돌봄 단계, 긴급 대응 지침 등)를 표준을 벗어나지 않고도
+            표현할 수 있다는 점이 결정적이었습니다. WebSite, GovernmentService,
+            LocalBusiness, Organization 등 이미 정의된 구체 타입을 그대로
+            재사용해 4종의 자원 유형을 모두 표현했습니다.
+          </p>
+        </div>
+
+        <div class="standard-card">
+          <div class="std-name">dc: (재구성됨)</div>
+          <div class="std-full">Dublin Core Elements — Draft 3에서 사용, 최종본에서 schema:로 흡수</div>
+          <p>
+            Draft 3에서는 <code>dc:title</code>, <code>dc:publisher</code>,
+            <code>dc:date</code>를 사용했습니다. 단순하고 검증된 서지 기술
+            요소라는 점에서 초기 선택은 합리적이었으나, 최종본에서는 schema.org가
+            제공하는 직접 대응 요소(<code>schema:name</code>,
+            <code>schema:publisher</code>, <code>schema:datePublished</code> /
+            <code>dateModified</code>)로 흡수하여 단일 파서로 전체 레코드를
+            처리할 수 있게 했습니다. 의미는 Dublin Core 시절과 동일하게 유지됩니다.
+          </p>
+        </div>
+
+        <div class="standard-card">
+          <div class="std-name">DOID (값 표준으로 재구성)</div>
+          <div class="std-full">Disease Ontology — 네임스페이스가 아닌 값 어휘로 재배치</div>
+          <p>
+            Draft 3은 <code>doid:dementiaType</code>처럼 DOID를 속성의
+            네임스페이스로 사용했으나, 이는 DOID가 클래스/속성 체계가 아니라
+            질병 코드 어휘라는 점에서 오용이었습니다(지도교수 피드백 ①).
+            최종본에서는 DOID 코드(예: <code>DOID:10652</code>)를
+            <code>schema:PropertyValue</code>의 <code>propertyID</code> /
+            <code>value</code> 자리에 값으로만 기재합니다. 표준 자체는 여전히
+            치매 유형 분류의 근거로 작동하지만, 스키마 구조상으로는 값 영역에
+            머뭅니다.
+          </p>
+        </div>
+
+        <div class="standard-card">
+          <div class="std-name">vCard Ontology (재구성됨)</div>
+          <div class="std-full">vcard:hasAddress — 최종본에서 schema:address로 흡수</div>
+          <p>
+            물리적 시설 주소 기술에 쓰인 <code>vcard:hasAddress</code>와 그
+            하위 속성(street-address, locality, region, postal-code)은
+            schema.org의 <code>address</code> / <code>PostalAddress</code>로
+            정확히 대응되어, 별도 어휘 유지의 실익이 크지 않았습니다. 최종본은
+            schema:PostalAddress로 일원화했습니다.
+          </p>
+        </div>
+
+        <div class="standard-card">
+          <div class="std-name">FOAF (재구성됨)</div>
+          <div class="std-full">foaf:member — 최종본에서 schema:member로 흡수</div>
+          <p>
+            자조모임 구성원 관계를 기술하던 <code>foaf:member</code>는 도메인은
+            <code>foaf:Group</code>으로 한정되어 있어, 스키마 내에서 이 자원을
+            schema.org의 Organization 인스턴스로 다뤄야 하는 최종본과 정합이
+            어려워졌습니다. <code>schema:member</code> / <code>OrganizationRole</code>로
+            교체하면서, 개인정보 보호를 위해 성명 대신 역할 레이블을 쓰는 원칙은
+            그대로 유지했습니다.
+          </p>
+        </div>
+
+        <div class="standard-card">
+          <div class="std-name">demcare: (폐기됨)</div>
+          <div class="std-full">자체 정의 네임스페이스 — 최종본에서 완전히 제거</div>
+          <p>
+            <code>resourceType</code>, <code>careStage</code>,
+            <code>emergencyGuidance</code>, <code>relatedResource</code> 등
+            도메인 신규 요소를 위해 Draft 1–4에서 사용했던 네임스페이스입니다.
+            최종본에서는 이들 모두를 <code>schema:additionalType</code> 또는
+            <code>schema:additionalProperty</code>(PropertyValue로 구조화)로
+            재작성하여 별도 네임스페이스 선언 없이도 동일한 의미를 표현할 수
+            있음을 확인한 뒤 폐기했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>요약 매핑 ·</strong> demcare: → schema:additionalType / additionalProperty
+        &nbsp;|&nbsp; dc: → schema:name·publisher·datePublished
+        &nbsp;|&nbsp; doid: → schema:PropertyValue의 값
+        &nbsp;|&nbsp; vcard: → schema:address·PostalAddress
+        &nbsp;|&nbsp; foaf: → schema:member·OrganizationRole
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         (c) VOCABULARY SPECIFICATION
+    ============================================================ -->
+    <section class="block" id="vocabulary">
+      <div class="block-head">
+        <span class="block-num">SECTION C</span>
+        <h2>어휘 명세 (Vocabulary Specification)</h2>
+        <p class="dek">Draft 3의 개요표(15개 요소)와 전체 데이터 딕셔너리를 최종 Schema.org URI 표기로 통일하여 제공합니다.</p>
+      </div>
+
+      <div class="prose">
+        <h3>요소 개요표 (Overview Table)</h3>
+        <p>아래 15개 요소는 DEMCARE 스키마 전체를 구성합니다. 전체 정의·통제어휘·카디널리티는 표 아래 데이터 딕셔너리 카드에서 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>번호</th><th>요소</th><th>간략 정의</th><th>필수 여부</th></tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td class="num">01</td>
+          <td><strong>리소스 유형</strong><br><span class="uri">schema:additionalType</span></td>
+          <td>치매 보호자 지원 정보 스키마 내에서 각 리소스가 속하는 유형 범주를 식별하는 요소. 하나의 리소스가 &#x27;정보 플랫폼&#x27;인지, &#x27;공공 서비스&#x27;인지, &#x27;시설&#x27;인지, &#x27;…</td>
+          <td><span class="badge mandatory">필수</span></td>
+        </tr>
+        <tr>
+          <td class="num">02</td>
+          <td><strong>제목</strong><br><span class="uri">schema:name</span></td>
+          <td>리소스의 공식 명칭 또는 제목. 기관에서 공표한 공식 표기를 우선으로 하며, 부제가 있는 경우 콜론(:)으로 구분하여 기술한다. 온라인 플랫폼의 경우 해당 서비스…</td>
+          <td><span class="badge mandatory">필수</span></td>
+        </tr>
+        <tr>
+          <td class="num">03</td>
+          <td><strong>발행 기관</strong><br><span class="uri">schema:publisher</span></td>
+          <td>리소스를 공식적으로 발행, 운영, 또는 관리하는 기관이나 조직의 명칭. 정부 기관, 공공 의료 기관, 학술 단체 등이 해당하며, 복수의 발행 주체가 있는 경우 각…</td>
+          <td><span class="badge mandatory">필수</span></td>
+        </tr>
+        <tr>
+          <td class="num">04</td>
+          <td><strong>발행일 / 갱신일</strong><br><span class="uri">schema:datePublished / schema:dateModified</span></td>
+          <td>리소스가 최초 발행된 날짜(datePublished), 또는 내용이 마지막으로 갱신된 날짜(dateModified). 웹 기반 정보의 경우 최종 업데이트일을 우선…</td>
+          <td><span class="badge recommended">권장</span></td>
+        </tr>
+        <tr>
+          <td class="num">05</td>
+          <td><strong>치매 유형</strong><br><span class="uri">schema:additionalProperty (name=dementiaType)</span></td>
+          <td>리소스가 다루거나 적용 가능한 치매의 의학적 유형. Disease Ontology(DOID)는 네임스페이스가 아니라 값 표준(value vocabulary)으로만…</td>
+          <td><span class="badge recommended">권장</span></td>
+        </tr>
+        <tr>
+          <td class="num">06</td>
+          <td><strong>돌봄 단계 / 치매 진행 단계</strong><br><span class="uri">schema:additionalProperty (name=careStage)</span></td>
+          <td>리소스가 적용 가능한 치매 진행 단계를 기술하는 도메인 특화 요소. 치매는 단계에 따라 이용 가능한 서비스, 필요한 법적 조치, 적합한 돌봄 방식이 현저히 달라지…</td>
+          <td><span class="badge recommended">권장</span></td>
+        </tr>
+        <tr>
+          <td class="num">07</td>
+          <td><strong>이용 대상</strong><br><span class="uri">schema:audience</span></td>
+          <td>리소스의 주요 이용 대상 집단을 기술. 치매 도메인에서는 &#x27;환자&#x27;, &#x27;보호자(가족 돌봄자)&#x27;, &#x27;전문 요양인&#x27;, &#x27;의료 전문가&#x27;, &#x27;일반인&#x27; 등을 구분하여 표기함…</td>
+          <td><span class="badge mandatory">필수</span></td>
+        </tr>
+        <tr>
+          <td class="num">08</td>
+          <td><strong>제공 서비스 유형</strong><br><span class="uri">schema:availableService</span></td>
+          <td>리소스를 통해 제공되거나 연계되는 서비스의 유형. 상담, 교육, 단기 보호, 인지훈련, 법률 지원, 복지용구 대여, 시설 정보, 심리지원 등 다양한 서비스 유형을…</td>
+          <td><span class="badge recommended">권장</span></td>
+        </tr>
+        <tr>
+          <td class="num">09</td>
+          <td><strong>시설 주소</strong><br><span class="uri">schema:address (schema:PostalAddress)</span></td>
+          <td>리소스와 연관된 기관 또는 시설의 물리적 주소. 치매안심센터, 요양원, 요양병원 등 보호자가 직접 방문해야 하는 시설의 위치 정보를 기술하는 데 활용된다.</td>
+          <td><span class="badge conditional">조건부</span></td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td><strong>운영 시간</strong><br><span class="uri">schema:openingHours</span></td>
+          <td>시설 또는 서비스가 이용 가능한 요일 및 시간대. 치매 보호자가 서비스 방문 전 운영 여부를 확인할 수 있도록 정확한 요일·시간 정보를 기술한다.</td>
+          <td><span class="badge conditional">조건부</span></td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td><strong>이용 자격 요건</strong><br><span class="uri">schema:eligibility</span></td>
+          <td>서비스 또는 급여를 이용하기 위해 신청자가 충족해야 하는 자격 조건. 노인장기요양보험 등급, 연령 기준, 진단명, 소득 분위, 거주 지역 등의 요건을 자유 텍스트…</td>
+          <td><span class="badge recommended">권장</span></td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td><strong>본인 부담금 / 비용 정보</strong><br><span class="uri">schema:priceSpecification (schema:PriceSpecification)</span></td>
+          <td>서비스 이용 또는 시설 입소 시 이용자가 직접 부담해야 하는 금액 또는 비율. 노인장기요양보험 급여 유형(재가급여, 시설급여)에 따른 법정 본인 부담 비율, 소득…</td>
+          <td><span class="badge recommended">권장</span></td>
+        </tr>
+        <tr>
+          <td class="num">13</td>
+          <td><strong>긴급 대응 지침</strong><br><span class="uri">schema:additionalProperty (name=emergencyGuidance)</span></td>
+          <td>치매 환자에게 배회, 낙상, 폭력적 행동, 갑작스러운 인식 저하 등 위기 상황 발생 시 보호자가 즉시 취해야 할 행동 지침. 관련 기관 연락처, 대처 절차, 또는…</td>
+          <td><span class="badge optional">선택</span></td>
+        </tr>
+        <tr>
+          <td class="num">14</td>
+          <td><strong>네트워크 구성원</strong><br><span class="uri">schema:member</span></td>
+          <td>자조모임, 돌봄 네트워크, 치매파트너 매칭 프로그램 등의 구성원(보호자, 전문가, 자원봉사자 등)과 해당 리소스 사이의 소속 또는 참여 관계를 기술한다. 보호자 …</td>
+          <td><span class="badge conditional">조건부</span></td>
+        </tr>
+        <tr>
+          <td class="num">15</td>
+          <td><strong>연관 리소스</strong><br><span class="uri">schema:isRelatedTo / schema:relatedLink</span></td>
+          <td>현재 리소스와 의미적으로 연계된 다른 리소스(관련 서비스, 후속 단계 정보, 대처 자료, 관련 법령 등). 치매 단계 진행에 따라 필요한 서비스가 달라지는 특성을…</td>
+          <td><span class="badge optional">선택</span></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <h3>전체 데이터 딕셔너리 (Data Dictionary)</h3>
+        <p>
+          각 요소는 URI, Draft 3 시점의 원래 설계와의 대응 관계, 전체 정의, 데이터 값 형식,
+          통제 어휘, 카디널리티(필수·반복 여부), 하위 요소, 그리고 설계 비고를 포함합니다.
+        </p>
+      </div>
+
+      <div class="dict-card" id="el-1">
+        <div class="dict-card-head">
+          <h4>schema:additionalType</h4>
+          <span class="num">요소 01 · 리소스 유형</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/additionalType</div>
+          <div class="k">Draft 3 대응</div><div class="v">demcare:resourceType (Draft 3) → schema:additionalType으로 통합</div>
+          <div class="k">정의</div><div class="v">치매 보호자 지원 정보 스키마 내에서 각 리소스가 속하는 유형 범주를 식별하는 요소. 하나의 리소스가 &#x27;정보 플랫폼&#x27;인지, &#x27;공공 서비스&#x27;인지, &#x27;시설&#x27;인지, &#x27;교구/활동자료&#x27;인지, &#x27;영상 콘텐츠&#x27;인지, &#x27;법률 정보&#x27;인지를 구분함으로써 이용자가 필요한 형태의 자료를 효과적으로 검색·필터링할 수 있게 한다.</div>
+          <div class="k">데이터 값</div><div class="v">문자열 (String) — 아래 통제어휘 목록에서 선택</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">InformationPlatform</span><span class="cv-pill">PublicService</span><span class="cv-pill">Facility</span><span class="cv-pill">EducationalMaterial</span><span class="cv-pill">VideoContent</span><span class="cv-pill">LegalInformation</span><span class="cv-pill">AssistiveDevice</span><span class="cv-pill">SupportGroup</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge mandatory">필수</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 하나의 리소스가 복수 유형에 해당할 경우 허용</div>
+          <div class="k">하위 요소</div><div class="v uri">없음</div>
+        <div class="k">비고</div><div class="v">schema.org의 additionalType은 본래 범용 분류 확장 슬롯으로, 이 자리에 통제 어휘를 강제함으로써 일반 검색엔진 호환성과 도메인 내 엄격한 분류 요구를 동시에 만족시킨다.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-2">
+        <div class="dict-card-head">
+          <h4>schema:name</h4>
+          <span class="num">요소 02 · 제목</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/name</div>
+          <div class="k">Draft 3 대응</div><div class="v">dc:title (Draft 3) → schema:name으로 통합</div>
+          <div class="k">정의</div><div class="v">리소스의 공식 명칭 또는 제목. 기관에서 공표한 공식 표기를 우선으로 하며, 부제가 있는 경우 콜론(:)으로 구분하여 기술한다. 온라인 플랫폼의 경우 해당 서비스명 또는 페이지 명칭을 기재한다.</div>
+          <div class="k">데이터 값</div><div class="v">문자열 (String) — 자유 텍스트, 최대 500자</div>
+          <div class="k">통제 어휘</div><div class="v"><span style="color:var(--text-mute); font-size:0.85rem;">통제어휘 없음 (자유 기술)</span></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge mandatory">필수</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 다국어 표기 시 xml:lang 속성과 함께 반복 허용 (예: lang=&quot;ko&quot;, lang=&quot;en&quot;)</div>
+          <div class="k">하위 요소</div><div class="v uri">없음</div>
+        <div class="k">비고</div><div class="v">Dublin Core의 dc:title과 의미상 동일. 비공식 별칭·약칭은 별도 schema:alternateName 사용을 권장.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-3">
+        <div class="dict-card-head">
+          <h4>schema:publisher</h4>
+          <span class="num">요소 03 · 발행 기관</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/publisher</div>
+          <div class="k">Draft 3 대응</div><div class="v">dc:publisher (Draft 3) → schema:publisher으로 통합, schema:Organization으로 인스턴스화</div>
+          <div class="k">정의</div><div class="v">리소스를 공식적으로 발행, 운영, 또는 관리하는 기관이나 조직의 명칭. 정부 기관, 공공 의료 기관, 학술 단체 등이 해당하며, 복수의 발행 주체가 있는 경우 각각 별도 요소로 기술한다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:Organization 또는 schema:GovernmentOrganization 인스턴스 — 명칭은 문자열</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">국립중앙의료원 중앙치매센터</span><span class="cv-pill">보건복지부</span><span class="cv-pill">국민건강보험공단</span><span class="cv-pill">법무부</span><span class="cv-pill">대한법률구조공단</span><span class="cv-pill">치매안심센터(지역명 포함)</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge mandatory">필수</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:name, schema:parentOrganization</div>
+        <div class="k">비고</div><div class="v">산하 기관과 상위 기관이 구분될 경우, parentOrganization으로 위계를 명시할 것을 권장.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-4">
+        <div class="dict-card-head">
+          <h4>schema:datePublished / schema:dateModified</h4>
+          <span class="num">요소 04 · 발행일 / 갱신일</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/datePublished, https://schema.org/dateModified</div>
+          <div class="k">Draft 3 대응</div><div class="v">dc:date (Draft 3) → schema:datePublished / schema:dateModified로 분리 통합</div>
+          <div class="k">정의</div><div class="v">리소스가 최초 발행된 날짜(datePublished), 또는 내용이 마지막으로 갱신된 날짜(dateModified). 웹 기반 정보의 경우 최종 업데이트일을 우선 기재한다.</div>
+          <div class="k">데이터 값</div><div class="v">날짜 (Date) — ISO 8601 형식 권장 (예: 2024-03-15). 연·월까지만 확인 가능한 경우 YYYY-MM 형식 허용.</div>
+          <div class="k">통제 어휘</div><div class="v"><span style="color:var(--text-mute); font-size:0.85rem;">통제어휘 없음 (자유 기술)</span></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge recommended">권장</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 발행일과 갱신일을 동시 기술 시</div>
+          <div class="k">하위 요소</div><div class="v uri">없음</div>
+        <div class="k">비고</div><div class="v">날짜 정보가 확인 불가한 경우 생략 허용.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-5">
+        <div class="dict-card-head">
+          <h4>schema:additionalProperty (name=dementiaType)</h4>
+          <span class="num">요소 05 · 치매 유형</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/additionalProperty → schema:PropertyValue</div>
+          <div class="k">Draft 3 대응</div><div class="v">doid:dementiaType (Draft 3, DOID를 네임스페이스로 오용) → 교수 피드백 반영, schema:PropertyValue의 값으로 DOID 코드를 기재하는 방식으로 수정</div>
+          <div class="k">정의</div><div class="v">리소스가 다루거나 적용 가능한 치매의 의학적 유형. Disease Ontology(DOID)는 네임스페이스가 아니라 값 표준(value vocabulary)으로만 참조하며, propertyID에 DOID URI를, value에 DOID 코드를 기재한다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:PropertyValue — propertyID(DOID URI) + value(DOID 코드) + valueReference(한국어 레이블)</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">DOID:10652 (알츠하이머병 치매)</span><span class="cv-pill">DOID:8774 (혈관성 치매)</span><span class="cv-pill">DOID:9255 (전두측두엽 치매)</span><span class="cv-pill">DOID:12217 (루이체 치매)</span><span class="cv-pill">DOID:1059 (치매 유형 전반)</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge recommended">권장</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 복수 유형에 해당하는 경우</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:propertyID, schema:value, schema:valueReference</div>
+        <div class="k">비고</div><div class="v">교수 피드백 반영 사항 ①: DOID를 demcare:dementiaType의 네임스페이스가 아니라 값으로만 다루도록 수정. 유형이 명시되지 않은 일반 자료는 &#x27;DOID:1059 (치매 유형 전반)&#x27;으로 기술.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-6">
+        <div class="dict-card-head">
+          <h4>schema:additionalProperty (name=careStage)</h4>
+          <span class="num">요소 06 · 돌봄 단계 / 치매 진행 단계</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/additionalProperty → schema:PropertyValue</div>
+          <div class="k">Draft 3 대응</div><div class="v">demcare:careStage (Draft 3 신규 정의) → schema:additionalProperty 확장 패턴으로 통합</div>
+          <div class="k">정의</div><div class="v">리소스가 적용 가능한 치매 진행 단계를 기술하는 도메인 특화 요소. 치매는 단계에 따라 이용 가능한 서비스, 필요한 법적 조치, 적합한 돌봄 방식이 현저히 달라지므로, 이 요소는 보호자가 현재 상황에 맞는 리소스를 빠르게 필터링할 수 있도록 돕는다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:PropertyValue — value에 아래 통제어휘 중 선택</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">PreDementia (경도인지장애/전단계, CDR 0.5)</span><span class="cv-pill">EarlyStage (경증 치매, CDR 1)</span><span class="cv-pill">MiddleStage (중등도 치매, CDR 2)</span><span class="cv-pill">LateStage (중증 치매, CDR 3)</span><span class="cv-pill">AllStages (전 단계 공통)</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge recommended">권장</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:value, schema:valueReference</div>
+        <div class="k">비고</div><div class="v">CDR(Clinical Dementia Rating) 척도를 참조 기준으로 제안하나, 기술 시 숫자 코드가 아닌 한국어 레이블 사용을 권장. 행정 서비스의 경우 장기요양등급(1~5등급)과의 매핑 주석 추가 권장.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-7">
+        <div class="dict-card-head">
+          <h4>schema:audience</h4>
+          <span class="num">요소 07 · 이용 대상</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/audience</div>
+          <div class="k">Draft 3 대응</div><div class="v">schema:audience (Draft 3에서 이미 schema.org 요소로 설계 — 변경 없음)</div>
+          <div class="k">정의</div><div class="v">리소스의 주요 이용 대상 집단을 기술. 치매 도메인에서는 &#x27;환자&#x27;, &#x27;보호자(가족 돌봄자)&#x27;, &#x27;전문 요양인&#x27;, &#x27;의료 전문가&#x27;, &#x27;일반인&#x27; 등을 구분하여 표기함으로써 대상별 맞춤형 리소스 제공을 가능하게 한다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:Audience — audienceType에 아래 통제어휘 중 선택</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">Caregiver (보호자/가족 돌봄자)</span><span class="cv-pill">Patient (치매 환자)</span><span class="cv-pill">CareProfessional (전문 요양인)</span><span class="cv-pill">MedicalProfessional (의료 전문가)</span><span class="cv-pill">GeneralPublic (일반 시민)</span><span class="cv-pill">LegalProfessional (법률 전문가)</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge mandatory">필수</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 복수 대상이 있는 경우 (예: 보호자+환자 동시 대상 프로그램)</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:audienceType</div>
+        <div class="k">비고</div><div class="v">본 스키마의 핵심 필터링 기준 요소 중 하나.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-8">
+        <div class="dict-card-head">
+          <h4>schema:availableService</h4>
+          <span class="num">요소 08 · 제공 서비스 유형</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/availableService</div>
+          <div class="k">Draft 3 대응</div><div class="v">schema:availableService (Draft 3에서 이미 schema.org 요소로 설계 — 변경 없음)</div>
+          <div class="k">정의</div><div class="v">리소스를 통해 제공되거나 연계되는 서비스의 유형. 상담, 교육, 단기 보호, 인지훈련, 법률 지원, 복지용구 대여, 시설 정보, 심리지원 등 다양한 서비스 유형을 분류하여 기술함으로써 보호자가 필요한 지원 유형을 신속히 식별할 수 있도록 한다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:Service — serviceType에 아래 통제어휘 중 선택</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">Counseling</span><span class="cv-pill">Education</span><span class="cv-pill">ShortTermCare</span><span class="cv-pill">CognitiveTraining</span><span class="cv-pill">LegalSupport</span><span class="cv-pill">WelfareDeviceRental</span><span class="cv-pill">PsychologicalSupport</span><span class="cv-pill">FacilityInformation</span><span class="cv-pill">SelfHelpGroup</span><span class="cv-pill">OnlineCommunity</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge recommended">권장</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:serviceType</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-9">
+        <div class="dict-card-head">
+          <h4>schema:address (schema:PostalAddress)</h4>
+          <span class="num">요소 09 · 시설 주소</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/address</div>
+          <div class="k">Draft 3 대응</div><div class="v">vcard:hasAddress (Draft 3) → schema:address + schema:PostalAddress 인스턴스화로 통합</div>
+          <div class="k">정의</div><div class="v">리소스와 연관된 기관 또는 시설의 물리적 주소. 치매안심센터, 요양원, 요양병원 등 보호자가 직접 방문해야 하는 시설의 위치 정보를 기술하는 데 활용된다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:PostalAddress — 도로명 주소 기반 구조화. 온라인 전용 리소스는 자유 텍스트(&#x27;해당 없음&#x27;) 허용.</div>
+          <div class="k">통제 어휘</div><div class="v"><span style="color:var(--text-mute); font-size:0.85rem;">통제어휘 없음 (자유 기술)</span></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge conditional">조건부</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 복수 지점을 운영하는 기관의 경우</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:streetAddress, schema:addressLocality, schema:addressRegion, schema:postalCode, schema:addressCountry</div>
+        <div class="k">비고</div><div class="v">Facility 또는 PublicService 유형인 경우 조건부 필수. GPS 좌표는 schema:geo로 별도 보완 권장.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-10">
+        <div class="dict-card-head">
+          <h4>schema:openingHours</h4>
+          <span class="num">요소 10 · 운영 시간</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/openingHours</div>
+          <div class="k">Draft 3 대응</div><div class="v">schema:openingHours (Draft 3에서 이미 schema.org 요소로 설계 — 변경 없음)</div>
+          <div class="k">정의</div><div class="v">시설 또는 서비스가 이용 가능한 요일 및 시간대. 치매 보호자가 서비스 방문 전 운영 여부를 확인할 수 있도록 정확한 요일·시간 정보를 기술한다.</div>
+          <div class="k">데이터 값</div><div class="v">문자열 — schema.org 표준 형식 (예: &#x27;Mo-Fr 09:00-18:00&#x27;, &#x27;Mo-Su 00:00-23:59&#x27;)</div>
+          <div class="k">통제 어휘</div><div class="v"><span style="color:var(--text-mute); font-size:0.85rem;">통제어휘 없음 (자유 기술)</span></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge conditional">조건부</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 요일별·기간별 운영 시간이 다른 경우</div>
+          <div class="k">하위 요소</div><div class="v uri">없음</div>
+        <div class="k">비고</div><div class="v">Facility 또는 PublicService 유형인 경우 조건부 권장. 연중무휴 서비스는 &#x27;Mo-Su 00:00-23:59&#x27;로 표기.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-11">
+        <div class="dict-card-head">
+          <h4>schema:eligibility</h4>
+          <span class="num">요소 11 · 이용 자격 요건</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/eligibility</div>
+          <div class="k">Draft 3 대응</div><div class="v">schema:eligibility (Draft 3에서 이미 schema.org 요소로 설계 — 변경 없음)</div>
+          <div class="k">정의</div><div class="v">서비스 또는 급여를 이용하기 위해 신청자가 충족해야 하는 자격 조건. 노인장기요양보험 등급, 연령 기준, 진단명, 소득 분위, 거주 지역 등의 요건을 자유 텍스트 또는 통제어휘로 기술한다.</div>
+          <div class="k">데이터 값</div><div class="v">문자열 — 자유 텍스트 또는 아래 통제어휘</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">Grade1~Grade5 (장기요양 1~5등급)</span><span class="cv-pill">GradeCognitive (인지지원등급)</span><span class="cv-pill">NotRequired (자격 요건 없음)</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge recommended">권장</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 복수 조건이 AND/OR로 연결되는 경우</div>
+          <div class="k">하위 요소</div><div class="v uri">없음</div>
+        <div class="k">비고</div><div class="v">행정 서비스의 경우 법적 근거(예: 노인장기요양보험법 제15조)를 함께 기재 권장.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-12">
+        <div class="dict-card-head">
+          <h4>schema:priceSpecification (schema:PriceSpecification)</h4>
+          <span class="num">요소 12 · 본인 부담금 / 비용 정보</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/priceSpecification</div>
+          <div class="k">Draft 3 대응</div><div class="v">schema:PriceSpecification (Draft 3에서 속성처럼 잘못 사용) → 교수 피드백 반영, priceSpecification 속성 하위에 PriceSpecification을 클래스로 인스턴스화</div>
+          <div class="k">정의</div><div class="v">서비스 이용 또는 시설 입소 시 이용자가 직접 부담해야 하는 금액 또는 비율. 노인장기요양보험 급여 유형(재가급여, 시설급여)에 따른 법정 본인 부담 비율, 소득계층별 감경 비율, 무상 제공 여부 등을 포함하여 기술한다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:PriceSpecification 인스턴스 — price(수치) + priceCurrency(통화) + description</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">Free (무료)</span><span class="cv-pill">IncomeBasedVariation (소득계층별 차등)</span><span class="cv-pill">StandardRate (법정 기본 부담률)</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge recommended">권장</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 소득계층별 복수 요율 기술 시</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:price, schema:priceCurrency, schema:eligibleCustomerType</div>
+        <div class="k">비고</div><div class="v">교수 피드백 반영 사항 ②: PriceSpecification을 속성처럼 평면적으로 쓰지 않고, priceSpecification 속성 아래 클래스 인스턴스로 구조화.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-13">
+        <div class="dict-card-head">
+          <h4>schema:additionalProperty (name=emergencyGuidance)</h4>
+          <span class="num">요소 13 · 긴급 대응 지침</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/additionalProperty → schema:PropertyValue</div>
+          <div class="k">Draft 3 대응</div><div class="v">demcare:emergencyGuidance (Draft 3 신규 정의) → schema:additionalProperty 확장 패턴으로 통합</div>
+          <div class="k">정의</div><div class="v">치매 환자에게 배회, 낙상, 폭력적 행동, 갑작스러운 인식 저하 등 위기 상황 발생 시 보호자가 즉시 취해야 할 행동 지침. 관련 기관 연락처, 대처 절차, 또는 상황별 대응 자료를 연계하여 기술한다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:PropertyValue — propertyID(상황 유형 코드) + value(한국어 레이블) + description(연계 기관/연락처)</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">WanderingResponse (배회 대응)</span><span class="cv-pill">FallResponse (낙상 대응)</span><span class="cv-pill">AgitationResponse (흥분·폭력 행동 대응)</span><span class="cv-pill">MissingPerson (실종 신고)</span><span class="cv-pill">MedicalEmergency (의료 응급)</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge optional">선택</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능 — 복수 상황 유형 기술 가능</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:propertyID, schema:value, schema:description</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-14">
+        <div class="dict-card-head">
+          <h4>schema:member</h4>
+          <span class="num">요소 14 · 네트워크 구성원</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/member</div>
+          <div class="k">Draft 3 대응</div><div class="v">foaf:member (Draft 3) → schema:member로 통합</div>
+          <div class="k">정의</div><div class="v">자조모임, 돌봄 네트워크, 치매파트너 매칭 프로그램 등의 구성원(보호자, 전문가, 자원봉사자 등)과 해당 리소스 사이의 소속 또는 참여 관계를 기술한다. 보호자 간 정보 공유 및 사회적 연결망의 메타데이터 표현을 목적으로 한다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:OrganizationRole — roleName + description. 익명성 보호를 위해 성명 대신 역할 레이블 사용을 원칙으로 함.</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">CaregiverMember (보호자 회원)</span><span class="cv-pill">ProfessionalVolunteer (전문 자원봉사자)</span><span class="cv-pill">DementiaPartner (치매파트너)</span><span class="cv-pill">FacilitatorMember (자조모임 진행자)</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge conditional">조건부</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:roleName, schema:description</div>
+        <div class="k">비고</div><div class="v">FOAF의 foaf:member는 domain이 foaf:Group이므로, 해당 리소스를 schema:Organization의 인스턴스로 선언한 뒤 그 노드에 schema:member를 귀속시키는 방식을 권장. SupportGroup 유형 리소스에만 조건부 적용.</div>
+        </div>
+      </div>
+      <div class="dict-card" id="el-15">
+        <div class="dict-card-head">
+          <h4>schema:isRelatedTo / schema:relatedLink</h4>
+          <span class="num">요소 15 · 연관 리소스</span>
+        </div>
+        <div class="dict-grid">
+          <div class="k">URI</div><div class="v uri">https://schema.org/isRelatedTo</div>
+          <div class="k">Draft 3 대응</div><div class="v">demcare:relatedResource (Draft 3 신규 정의) → schema:isRelatedTo + schema:additionalProperty(name=relationshipType) 패턴으로 통합</div>
+          <div class="k">정의</div><div class="v">현재 리소스와 의미적으로 연계된 다른 리소스(관련 서비스, 후속 단계 정보, 대처 자료, 관련 법령 등). 치매 단계 진행에 따라 필요한 서비스가 달라지는 특성을 반영하여, 이용자가 다음 단계에서 참조해야 할 리소스로 자연스럽게 이동할 수 있도록 경로를 제공한다.</div>
+          <div class="k">데이터 값</div><div class="v">schema:WebSite / WebPage / LocalBusiness / MedicalTest 등 — url + name + additionalProperty(name=relationshipType)</div>
+          <div class="k">통제 어휘</div><div class="v"><div class="cv-list"><span class="cv-pill">NextStageResource (다음 단계 연계)</span><span class="cv-pill">SupplementaryResource (보충 자료)</span><span class="cv-pill">EmergencyResource (긴급 상황 연계)</span><span class="cv-pill">LegalReference (법적 근거)</span></div></div>
+          <div class="k">필수 여부</div><div class="v"><span class="badge optional">선택</span></div>
+          <div class="k">반복 여부</div><div class="v">반복 가능</div>
+          <div class="k">하위 요소</div><div class="v uri">schema:url, schema:name, schema:additionalProperty</div>
+        <div class="k">비고</div><div class="v">Dublin Core의 dc:relation과 유사하나, 치매 진행 단계별 정보 연계 로직을 반영한 도메인 특화 활용. 특히 법률 정보(성년후견)와 의료 단계(장기요양등급)를 연결하는 브릿지 요소로 활용 권장.</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         (d) XSD FILE
+    ============================================================ -->
+    <section class="block" id="xsd">
+      <div class="block-head">
+        <span class="block-num">SECTION D</span>
+        <h2>XSD 파일</h2>
+        <p class="dek">15개 요소 전체를 검증하는 XML Schema Definition. xs:documentation 주석과 설계 의도(DESIGN INTENT) 주석을 포함합니다.</p>
+      </div>
+
+      <div class="validation-note">
+        <span class="check">✓</span>
+        <div>
+          <strong>검증 완료</strong> — 이 XSD는 lxml.etree.XMLSchema로 자체 유효성을 통과했으며,
+          섹션 e)의 샘플 레코드 3건과 정의부+레코드 4건을 모두 포함한 전체 통합 문서
+          (<code>schema/demcare_full.xml</code>) 또한 이 XSD에 대해 100% 유효합니다.
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>
+          직접 호스팅된 URL은 <code class="mono">/schema/demcare.xsd</code> 입니다.
+          샘플 XML 레코드는 <code>xsi:schemaLocation</code>으로 이 파일을 참조하여
+          검증합니다. 구조적으로는 schema.org의 4가지 최상위 타입(WebSite,
+          GovernmentService, LocalBusiness, Organization)을 공유 콘텐츠 모델
+          (<code>ResourceContentType</code>)로 묶고, 도메인 특화 의미는 모두
+          <code>additionalProperty</code> / <code>PropertyValue</code> 패턴으로
+          표현합니다. 네 개의 실제 레코드가 요소 순서를 동일하게 따르지 않는 점을
+          반영해, 레코드 콘텐츠 모델은 <code>xs:choice maxOccurs="unbounded"</code>
+          패턴을 사용합니다 — 즉 모든 요소가 자유로운 순서와 반복으로 나타날 수
+          있으며, 참된 카디널리티 규칙(필수/권장/선택, 반복 가능 여부)은 섹션 c)의
+          데이터 딕셔너리에 명시되어 있습니다.
+        </p>
+      </div>
+
+      <div class="code-block tall">
+        <div class="code-bar">
+          <span>schema/demcare.xsd</span>
+          <a href="schema/demcare.xsd" download>다운로드 ⬇</a>
+        </div>
+        <pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!--
+  ================================================================
+  DEMCARE Metadata Schema — XML Schema Definition (XSD)
+  치매 보호자 지원 정보 메타데이터 스키마
+
+  Author: 최재식 (성균관대학교 문헌정보학과, 2025713944)
+  Version: Final (integrates Draft 1-4 feedback)
+  Vocabulary base: schema.org (https://schema.org/)
+
+  DESIGN INTENT (overall):
+  This schema deliberately reuses schema.org terms wherever an exact
+  match exists, rather than minting a parallel domain-specific
+  namespace. Domain-specific semantics that schema.org does not
+  natively carry (e.g. dementia type, care stage, emergency response
+  guidance) are expressed through schema:additionalProperty /
+  schema:PropertyValue pairs, following the schema.org-recommended
+  extension pattern. This keeps every element consumable by generic
+  schema.org parsers (e.g. search engines, Google&#x27;s structured data
+  tooling) while still allowing strict, domain-aware validation here
+  via XSD. See the &quot;Relevant metadata standards&quot; section of the
+  project website for the full rationale.
+  ================================================================
+--&gt;
+&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;
+           xmlns:schema=&quot;https://schema.org/&quot;
+           targetNamespace=&quot;https://schema.org/&quot;
+           xmlns=&quot;https://schema.org/&quot;
+           elementFormDefault=&quot;qualified&quot;&gt;
+
+  &lt;xs:import namespace=&quot;http://www.w3.org/XML/1998/namespace&quot;
+             schemaLocation=&quot;xml.xsd&quot;/&gt;
+
+  &lt;xs:annotation&gt;
+    &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+      DEMCARE 메타데이터 스키마는 치매 환자 보호자(가족 돌봄자)가 필요한 정보,
+      서비스, 시설, 자조모임 등의 자원을 발견하고 평가할 수 있도록 설계된
+      도메인 특화 메타데이터 스키마이다. schema.org 어휘를 기반으로 하며,
+      루트 요소는 schema:ItemList로, 그 안에 (1) 스키마가 사용하는 속성의
+      정의 목록(schema:about/schema:DefinedTermSet)과 (2) 실제 리소스
+      레코드 목록(schema:itemListElement)이 함께 담긴다.
+    &lt;/xs:documentation&gt;
+    &lt;xs:documentation xml:lang=&quot;en&quot;&gt;
+      The DEMCARE metadata schema describes information, services,
+      facilities, and support-group resources for family caregivers of
+      people with dementia. It is built on schema.org vocabulary. The
+      root element is schema:ItemList, which carries both (1) a
+      machine-readable definition list of the properties this schema
+      uses (schema:about/schema:DefinedTermSet) and (2) the actual
+      resource records (schema:itemListElement).
+    &lt;/xs:documentation&gt;
+  &lt;/xs:annotation&gt;
+
+  &lt;!-- ============================================================
+       0. Generic building blocks
+       DESIGN INTENT: schema.org properties are reused as-is, so we
+       define a small set of generic, reusable content models
+       (multilingual string, term-set, property-value) instead of
+       one bespoke type per element. This mirrors how schema.org
+       itself is meant to be extended, and keeps the XSD from
+       ballooning into 15 near-duplicate type definitions.
+  ============================================================ --&gt;
+
+  &lt;xs:complexType name=&quot;MultilingualString&quot; mixed=&quot;true&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        xml:lang 속성을 가질 수 있는 자유 텍스트 요소를 위한 공통 타입.
+        제목, 설명, 주소 구성요소 등 다국어가 필요한 대부분의 단순 텍스트
+        요소에 재사용된다.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:attribute ref=&quot;xml:lang&quot; use=&quot;optional&quot;/&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;DefinedTerm&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        통제 어휘(controlled vocabulary) 또는 속성 정의 항목. termCode는
+        코드값/식별자, name은 사람이 읽을 수 있는 라벨이다. 속성 정의로
+        쓰일 때는 inDefinedTermSet(이 항목이 매핑되는 schema.org 속성),
+        description(정의), value(필수/권장 여부 및 반복 가능성),
+        suggestedAnswer(통제 어휘 목록, 재귀적 DefinedTermSet)를 추가로
+        가질 수 있다. 단순 어휘 항목으로 쓰일 때는 termCode/name만
+        사용한다.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;termCode&quot; type=&quot;xs:string&quot;/&gt;
+      &lt;xs:element name=&quot;name&quot; type=&quot;schema:MultilingualString&quot;/&gt;
+      &lt;xs:element name=&quot;inDefinedTermSet&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;description&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;value&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;suggestedAnswer&quot; minOccurs=&quot;0&quot;&gt;
+        &lt;xs:complexType&gt;
+          &lt;xs:sequence&gt;
+            &lt;xs:element name=&quot;DefinedTermSet&quot; type=&quot;schema:DefinedTermSet&quot;/&gt;
+          &lt;/xs:sequence&gt;
+        &lt;/xs:complexType&gt;
+      &lt;/xs:element&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:element name=&quot;DefinedTerm&quot; type=&quot;schema:DefinedTerm&quot;/&gt;
+
+  &lt;xs:complexType name=&quot;hasDefinedTermWrapper&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element ref=&quot;schema:DefinedTerm&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;DefinedTermSet&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        통제 어휘 집합 또는 속성 정의 집합. hasDefinedTerm을 반복하여
+        목록을 구성한다. 요소 정의 목록(상위 about)과 개별 속성의
+        값 어휘 목록(suggestedAnswer) 두 가지 맥락에서 재사용된다.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;name&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;hasDefinedTerm&quot; type=&quot;schema:hasDefinedTermWrapper&quot; maxOccurs=&quot;unbounded&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;PropertyValue&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        DESIGN INTENT: 이 타입은 demcare 도메인 특화 속성
+        (dementiaType, careStage, emergencyGuidance, relationshipType)
+        을 schema.org의 표준 확장 패턴인 additionalProperty/PropertyValue
+        로 구조화하기 위한 그릇이다. name이 속성명(예: dementiaType),
+        propertyID가 값 표준 URI 또는 통제 코드(예: DOID URI),
+        value가 실제 값, valueReference/description이 인간 가독 설명이다.
+        교수 피드백에 따라, 질병 코드(예: DOID)는 propertyID/value에
+        값으로만 기재하며 네임스페이스로 취급하지 않는다.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;name&quot; type=&quot;schema:MultilingualString&quot;/&gt;
+      &lt;xs:element name=&quot;propertyID&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;value&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;valueReference&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;description&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;url&quot; type=&quot;xs:anyURI&quot; minOccurs=&quot;0&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;additionalPropertyWrapper&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;PropertyValue&quot; type=&quot;schema:PropertyValue&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;!-- ============================================================
+       1. Organization / publisher building blocks
+  ============================================================ --&gt;
+
+  &lt;xs:complexType name=&quot;OrganizationType&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        발행/운영 기관. parentOrganization을 통해 상급 기관(예: 보건복지부)을
+        재귀적으로 표현할 수 있다.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;name&quot; type=&quot;schema:MultilingualString&quot;/&gt;
+      &lt;xs:element name=&quot;description&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;parentOrganization&quot; minOccurs=&quot;0&quot;&gt;
+        &lt;xs:complexType&gt;
+          &lt;xs:sequence&gt;
+            &lt;xs:element name=&quot;Organization&quot; type=&quot;schema:OrganizationType&quot;/&gt;
+          &lt;/xs:sequence&gt;
+        &lt;/xs:complexType&gt;
+      &lt;/xs:element&gt;
+      &lt;xs:element name=&quot;member&quot; type=&quot;schema:memberWrapper&quot; minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;publisherWrapper&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        요소 3 (발행 기관). Organization 또는 GovernmentOrganization 중
+        하나가 올 수 있다 — 공공기관 여부를 구분해 표현하기 위함.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:choice&gt;
+      &lt;xs:element name=&quot;Organization&quot; type=&quot;schema:OrganizationType&quot;/&gt;
+      &lt;xs:element name=&quot;GovernmentOrganization&quot; type=&quot;schema:OrganizationType&quot;/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;!-- ============================================================
+       2. Member / role building blocks (Element 14)
+  ============================================================ --&gt;
+
+  &lt;xs:complexType name=&quot;OrganizationRoleType&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;roleName&quot; type=&quot;xs:string&quot;/&gt;
+      &lt;xs:element name=&quot;description&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;memberWrapper&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        요소 14 (네트워크 구성원). SupportGroup 유형 리소스에서만 사용을
+        권장한다. 구성원은 OrganizationRole(역할 기술)로 표현하거나,
+        하위 Organization을 한 단계 더 두어 그룹화할 수 있다.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:choice&gt;
+      &lt;xs:element name=&quot;OrganizationRole&quot; type=&quot;schema:OrganizationRoleType&quot;/&gt;
+      &lt;xs:element name=&quot;Organization&quot; type=&quot;schema:OrganizationType&quot;/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;!-- ============================================================
+       3. Address / opening hours (Elements 9-10)
+  ============================================================ --&gt;
+
+  &lt;xs:complexType name=&quot;PostalAddressType&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;streetAddress&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;addressLocality&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;addressRegion&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;postalCode&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;addressCountry&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;description&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;addressWrapper&quot; mixed=&quot;true&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        요소 9 (시설 주소). Facility/PublicService 유형에는 조건부 필수.
+        온라인 전용 리소스의 경우 구조화된 PostalAddress 대신 자유 텍스트
+        (&quot;해당 없음&quot; 등)를 직접 넣는 것도 허용한다 (mixed content).
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:sequence minOccurs=&quot;0&quot;&gt;
+      &lt;xs:element name=&quot;PostalAddress&quot; type=&quot;schema:PostalAddressType&quot; minOccurs=&quot;0&quot;/&gt;
+    &lt;/xs:sequence&gt;
+    &lt;xs:attribute ref=&quot;xml:lang&quot; use=&quot;optional&quot;/&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;!-- ============================================================
+       4. Audience / Service (Elements 7-8)
+  ============================================================ --&gt;
+
+  &lt;xs:complexType name=&quot;AudienceType&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;audienceType&quot; type=&quot;xs:string&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;audienceWrapper&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;Audience&quot; type=&quot;schema:AudienceType&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;ServiceType&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;serviceType&quot; type=&quot;xs:string&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;availableServiceWrapper&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;Service&quot; type=&quot;schema:ServiceType&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;!-- ============================================================
+       5. Price specification (Element 12)
+       DESIGN INTENT: per supervisor feedback, PriceSpecification must
+       be instantiated as a class under the priceSpecification
+       property, not flattened into a scalar value.
+  ============================================================ --&gt;
+
+  &lt;xs:complexType name=&quot;PriceSpecificationType&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;price&quot; type=&quot;xs:decimal&quot;/&gt;
+      &lt;xs:element name=&quot;priceCurrency&quot; type=&quot;xs:string&quot;/&gt;
+      &lt;xs:element name=&quot;description&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;priceSpecificationWrapper&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;PriceSpecification&quot; type=&quot;schema:PriceSpecificationType&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;!-- ============================================================
+       6. Related resource (Element 15)
+  ============================================================ --&gt;
+
+  &lt;xs:complexType name=&quot;RelatedResourceType&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        요소 15 (연관 리소스). url, name과 관계 유형을 나타내는
+        additionalProperty(name=relationshipType)를 가질 수 있다.
+        WebSite, WebPage, LocalBusiness, MedicalTest 등 schema.org의
+        다양한 구체 타입이 isRelatedTo 아래 올 수 있으므로, 이 타입은
+        가장 흔한 필드(url, name, additionalProperty)만 강제하고
+        나머지는 any로 열어둔다.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;url&quot; type=&quot;xs:anyURI&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;name&quot; type=&quot;schema:MultilingualString&quot; minOccurs=&quot;0&quot;/&gt;
+      &lt;xs:element name=&quot;additionalProperty&quot; type=&quot;schema:additionalPropertyWrapper&quot; minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;/&gt;
+      &lt;xs:any namespace=&quot;##other&quot; processContents=&quot;skip&quot; minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;isRelatedToWrapper&quot;&gt;
+    &lt;xs:choice&gt;
+      &lt;xs:element name=&quot;WebSite&quot; type=&quot;schema:RelatedResourceType&quot;/&gt;
+      &lt;xs:element name=&quot;WebPage&quot; type=&quot;schema:RelatedResourceType&quot;/&gt;
+      &lt;xs:element name=&quot;LocalBusiness&quot; type=&quot;schema:RelatedResourceType&quot;/&gt;
+      &lt;xs:element name=&quot;MedicalTest&quot; type=&quot;schema:RelatedResourceType&quot;/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;!-- ============================================================
+       7. The resource record itself (Elements 1-15 combined)
+       DESIGN INTENT: record-level type shared by all four top-level
+       schema.org types used in sample records (WebSite,
+       GovernmentService, LocalBusiness, Organization). The four
+       sample records do not all place elements in the same relative
+       order (e.g. emergencyGuidance&#x27;s additionalProperty sometimes
+       appears after priceSpecification, sometimes before), because
+       authors followed the *logical* element order from the data
+       dictionary rather than a strict positional grammar. Modeling
+       this faithfully calls for xs:choice/maxOccurs=&quot;unbounded&quot;
+       rather than xs:sequence: any element from the model may appear
+       any number of times in any order. True cardinality rules
+       (Mandatory/Recommended/Optional, repeatable or not, as defined
+       in the data dictionary on the project website) are therefore
+       enforced editorially and via the worked examples, not by
+       positional XSD constraints — this is the standard trade-off
+       when validating loosely-ordered, richly-nested schema.org-style
+       records with XSD instead of a schema language built for
+       unordered content (e.g. RELAX NG or Schematron).
+  ============================================================ --&gt;
+
+  &lt;xs:complexType name=&quot;ResourceContentType&quot;&gt;
+    &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;
+      &lt;!-- Element 1: resource type — Mandatory, repeatable --&gt;
+      &lt;xs:element name=&quot;additionalType&quot; type=&quot;xs:string&quot;/&gt;
+
+      &lt;!-- Element 2: title — Mandatory, repeatable --&gt;
+      &lt;xs:element name=&quot;name&quot; type=&quot;schema:MultilingualString&quot;/&gt;
+
+      &lt;!-- Element 3: publisher — Mandatory, repeatable --&gt;
+      &lt;xs:element name=&quot;publisher&quot; type=&quot;schema:publisherWrapper&quot;/&gt;
+
+      &lt;!-- Element 4: date published / modified — Recommended --&gt;
+      &lt;xs:element name=&quot;datePublished&quot; type=&quot;xs:string&quot;/&gt;
+      &lt;xs:element name=&quot;dateModified&quot; type=&quot;xs:string&quot;/&gt;
+
+      &lt;!-- Elements 5/6/13/15 (dementiaType, careStage, emergencyGuidance, relationshipType)
+           are all carried as repeated additionalProperty/PropertyValue pairs rather than
+           as separate named elements — see PropertyValue&#x27;s design-intent note above. --&gt;
+      &lt;xs:element name=&quot;additionalProperty&quot; type=&quot;schema:additionalPropertyWrapper&quot;/&gt;
+
+      &lt;!-- Element 7: audience — Mandatory, repeatable --&gt;
+      &lt;xs:element name=&quot;audience&quot; type=&quot;schema:audienceWrapper&quot;/&gt;
+
+      &lt;!-- Element 8: available service type — Recommended, repeatable --&gt;
+      &lt;xs:element name=&quot;availableService&quot; type=&quot;schema:availableServiceWrapper&quot;/&gt;
+
+      &lt;!-- Element 9: address — conditionally mandatory --&gt;
+      &lt;xs:element name=&quot;address&quot; type=&quot;schema:addressWrapper&quot;/&gt;
+
+      &lt;!-- Element 10: opening hours — conditionally recommended, repeatable --&gt;
+      &lt;xs:element name=&quot;openingHours&quot; type=&quot;xs:string&quot;/&gt;
+
+      &lt;!-- Element 11: eligibility — Recommended --&gt;
+      &lt;xs:element name=&quot;eligibility&quot; type=&quot;schema:MultilingualString&quot;/&gt;
+
+      &lt;!-- Element 12: price specification — Recommended --&gt;
+      &lt;xs:element name=&quot;priceSpecification&quot; type=&quot;schema:priceSpecificationWrapper&quot;/&gt;
+
+      &lt;!-- Element 14: network member — conditionally recommended (SupportGroup), repeatable --&gt;
+      &lt;xs:element name=&quot;member&quot; type=&quot;schema:memberWrapper&quot;/&gt;
+
+      &lt;!-- Element 15: related resource — Optional, repeatable --&gt;
+      &lt;xs:element name=&quot;isRelatedTo&quot; type=&quot;schema:isRelatedToWrapper&quot;/&gt;
+
+      &lt;!-- free-text description some records carry alongside structured fields --&gt;
+      &lt;xs:element name=&quot;description&quot; type=&quot;schema:MultilingualString&quot;/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;itemWrapper&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        schema:item의 자식으로 올 수 있는 4가지 최상위 타입.
+        WebSite(온라인 정보 플랫폼), GovernmentService(공공 서비스),
+        LocalBusiness(물리적 시설), Organization(자조모임 등 단체) 중
+        리소스의 성격에 맞는 하나를 선택해 사용한다.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:choice&gt;
+      &lt;xs:element name=&quot;WebSite&quot; type=&quot;schema:ResourceContentType&quot;/&gt;
+      &lt;xs:element name=&quot;GovernmentService&quot; type=&quot;schema:ResourceContentType&quot;/&gt;
+      &lt;xs:element name=&quot;LocalBusiness&quot; type=&quot;schema:ResourceContentType&quot;/&gt;
+      &lt;xs:element name=&quot;Organization&quot; type=&quot;schema:ResourceContentType&quot;/&gt;
+    &lt;/xs:choice&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;ListItemType&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;position&quot; type=&quot;xs:positiveInteger&quot;/&gt;
+      &lt;xs:element name=&quot;item&quot; type=&quot;schema:itemWrapper&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;xs:complexType name=&quot;itemListElementWrapper&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;ListItem&quot; type=&quot;schema:ListItemType&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;!-- ============================================================
+       8. Schema-level property/vocabulary definitions
+       (schema:about / schema:DefinedTermSet block — the
+       machine-readable mirror of the human-readable data dictionary)
+  ============================================================ --&gt;
+
+  &lt;xs:complexType name=&quot;aboutWrapper&quot;&gt;
+    &lt;xs:sequence&gt;
+      &lt;xs:element name=&quot;DefinedTermSet&quot; type=&quot;schema:DefinedTermSet&quot;/&gt;
+    &lt;/xs:sequence&gt;
+  &lt;/xs:complexType&gt;
+
+  &lt;!-- ============================================================
+       9. Root element
+  ============================================================ --&gt;
+
+  &lt;xs:element name=&quot;ItemList&quot;&gt;
+    &lt;xs:annotation&gt;
+      &lt;xs:documentation xml:lang=&quot;ko&quot;&gt;
+        DEMCARE 스키마 문서의 루트 요소. name/description으로 스키마
+        전체를 설명하고, about에 속성 정의 목록을, itemListElement에
+        실제 리소스 레코드들을 담는다.
+      &lt;/xs:documentation&gt;
+      &lt;xs:documentation xml:lang=&quot;en&quot;&gt;
+        Root element of a DEMCARE schema document. Carries a
+        human-readable name/description for the schema as a whole,
+        a machine-readable property-definition list under &quot;about&quot;,
+        and the actual resource records under &quot;itemListElement&quot;.
+      &lt;/xs:documentation&gt;
+    &lt;/xs:annotation&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name=&quot;name&quot; type=&quot;schema:MultilingualString&quot;/&gt;
+        &lt;xs:element name=&quot;description&quot; type=&quot;schema:MultilingualString&quot;/&gt;
+        &lt;xs:element name=&quot;about&quot; type=&quot;schema:aboutWrapper&quot; minOccurs=&quot;0&quot;/&gt;
+        &lt;xs:element name=&quot;itemListElement&quot; type=&quot;schema:itemListElementWrapper&quot; maxOccurs=&quot;unbounded&quot;/&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+
+&lt;/xs:schema&gt;
+</pre>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         (e) SAMPLE XML RECORDS
+    ============================================================ -->
+    <section class="block" id="samples">
+      <div class="block-head">
+        <span class="block-num">SECTION E</span>
+        <h2>샘플 XML 레코드</h2>
+        <p class="dek">demcare.xsd에 대해 유효성 검증을 통과한 3건의 실제 레코드입니다. 자원 유형의 다양성(온라인 플랫폼·물리적 시설·자조모임)을 보이도록 선정했습니다.</p>
+      </div>
+
+      <div class="validation-note">
+        <span class="check">✓</span>
+        <div>
+          3건 모두 <code>lxml.etree.XMLSchema.validate()</code>로 개별 검증되었습니다 — VALID.
+        </div>
+      </div>
+
+      <div class="sample-tabs" role="tablist">
+        <button class="sample-tab-btn active" onclick="showSample(1)">샘플 1 · 치매대백과 (WebSite)</button>
+        <button class="sample-tab-btn" onclick="showSample(2)">샘플 2 · 종로구치매안심센터 (LocalBusiness)</button>
+        <button class="sample-tab-btn" onclick="showSample(3)">샘플 3 · 마음이음 자조모임 (Organization)</button>
+      </div>
+
+      <div class="sample-panel active" id="sample-panel-1">
+        <div class="code-block tall">
+          <div class="code-bar">
+            <span>samples/sample_01_information_platform.xml</span>
+            <a href="samples/sample_01_information_platform.xml" download>다운로드 ⬇</a>
+          </div>
+          <pre>&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;UTF-8&#x27; standalone=&#x27;no&#x27;?&gt;
+&lt;schema:ItemList xmlns:schema=&quot;https://schema.org/&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:schemaLocation=&quot;https://schema.org/ https://sanmaloo612.github.io/demcare-metadata-schema/schema/demcare.xsd&quot;&gt;
+  &lt;schema:name xml:lang=&quot;ko&quot;&gt;DEMCARE 샘플 레코드 — 치매대백과 (온라인 정보 플랫폼)&lt;/schema:name&gt;
+  &lt;schema:description xml:lang=&quot;ko&quot;&gt;치매 보호자 지원 정보 메타데이터 스키마(DEMCARE)의 단일 레코드 예시. 이 문서는 schema/demcare.xsd 에 대해 유효성 검증됨.&lt;/schema:description&gt;
+  &lt;schema:itemListElement&gt;
+    &lt;schema:ListItem&gt;
+      &lt;schema:position&gt;1&lt;/schema:position&gt;
+      &lt;schema:item&gt;
+        &lt;schema:WebSite&gt;
+          &lt;!-- 요소 1: 리소스 유형 --&gt;
+          &lt;schema:additionalType&gt;InformationPlatform&lt;/schema:additionalType&gt;
+          &lt;!-- 요소 2: 제목 --&gt;
+          &lt;schema:name xml:lang=&quot;ko&quot;&gt;치매대백과 (치매 정보 아카이브)&lt;/schema:name&gt;
+          &lt;!-- 요소 3: 발행 기관 --&gt;
+          &lt;schema:publisher&gt;
+            &lt;schema:Organization&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;국립중앙의료원 중앙치매센터&lt;/schema:name&gt;
+              &lt;schema:parentOrganization&gt;
+                &lt;schema:Organization&gt;
+                  &lt;schema:name xml:lang=&quot;ko&quot;&gt;보건복지부&lt;/schema:name&gt;
+                &lt;/schema:Organization&gt;
+              &lt;/schema:parentOrganization&gt;
+            &lt;/schema:Organization&gt;
+          &lt;/schema:publisher&gt;
+          &lt;!-- 요소 4: 갱신일 --&gt;
+          &lt;schema:dateModified&gt;2024-01&lt;/schema:dateModified&gt;
+          &lt;!-- 요소 5: 치매 유형 --&gt;
+          &lt;schema:additionalProperty&gt;
+            &lt;schema:PropertyValue&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;dementiaType&lt;/schema:name&gt;
+              &lt;schema:propertyID&gt;http://purl.obolibrary.org/obo/DOID_1059&lt;/schema:propertyID&gt;
+              &lt;schema:value&gt;DOID:1059&lt;/schema:value&gt;
+              &lt;schema:valueReference xml:lang=&quot;ko&quot;&gt;치매 유형 전반&lt;/schema:valueReference&gt;
+            &lt;/schema:PropertyValue&gt;
+          &lt;/schema:additionalProperty&gt;
+          &lt;!-- 요소 6: 돌봄 단계 --&gt;
+          &lt;schema:additionalProperty&gt;
+            &lt;schema:PropertyValue&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;careStage&lt;/schema:name&gt;
+              &lt;schema:value&gt;AllStages&lt;/schema:value&gt;
+              &lt;schema:valueReference xml:lang=&quot;ko&quot;&gt;전 단계 공통&lt;/schema:valueReference&gt;
+            &lt;/schema:PropertyValue&gt;
+          &lt;/schema:additionalProperty&gt;
+          &lt;!-- 요소 7: 이용 대상 --&gt;
+          &lt;schema:audience&gt;
+            &lt;schema:Audience&gt;
+              &lt;schema:audienceType&gt;Caregiver&lt;/schema:audienceType&gt;
+            &lt;/schema:Audience&gt;
+          &lt;/schema:audience&gt;
+          &lt;schema:audience&gt;
+            &lt;schema:Audience&gt;
+              &lt;schema:audienceType&gt;Patient&lt;/schema:audienceType&gt;
+            &lt;/schema:Audience&gt;
+          &lt;/schema:audience&gt;
+          &lt;schema:audience&gt;
+            &lt;schema:Audience&gt;
+              &lt;schema:audienceType&gt;GeneralPublic&lt;/schema:audienceType&gt;
+            &lt;/schema:Audience&gt;
+          &lt;/schema:audience&gt;
+          &lt;!-- 요소 8: 제공 서비스 유형 --&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;FacilityInformation&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;Education&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;!-- 요소 9: 주소 — 온라인 전용 --&gt;
+          &lt;schema:address xml:lang=&quot;ko&quot;&gt;해당 없음 (온라인 전용 플랫폼)&lt;/schema:address&gt;
+          &lt;!-- 요소 10: 운영 시간 --&gt;
+          &lt;schema:openingHours&gt;Mo-Su 00:00-23:59&lt;/schema:openingHours&gt;
+          &lt;!-- 요소 11: 이용 자격 --&gt;
+          &lt;schema:eligibility&gt;NotRequired&lt;/schema:eligibility&gt;
+          &lt;!-- 요소 12: 비용 정보 --&gt;
+          &lt;schema:priceSpecification&gt;
+            &lt;schema:PriceSpecification&gt;
+              &lt;schema:price&gt;0&lt;/schema:price&gt;
+              &lt;schema:priceCurrency&gt;KRW&lt;/schema:priceCurrency&gt;
+              &lt;schema:description xml:lang=&quot;ko&quot;&gt;Free (무료)&lt;/schema:description&gt;
+            &lt;/schema:PriceSpecification&gt;
+          &lt;/schema:priceSpecification&gt;
+          &lt;!-- 요소 13: 긴급 대응 지침 — 해당 없음 --&gt;
+          &lt;!-- 요소 14: 구성원 — 해당 없음 --&gt;
+          &lt;!-- 요소 15: 연관 리소스 --&gt;
+          &lt;schema:isRelatedTo&gt;
+            &lt;schema:WebSite&gt;
+              &lt;schema:url&gt;https://ansim.nid.or.kr&lt;/schema:url&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;치매안심센터&lt;/schema:name&gt;
+              &lt;schema:additionalProperty&gt;
+                &lt;schema:PropertyValue&gt;
+                  &lt;schema:name xml:lang=&quot;ko&quot;&gt;relationshipType&lt;/schema:name&gt;
+                  &lt;schema:value&gt;NextStageResource&lt;/schema:value&gt;
+                &lt;/schema:PropertyValue&gt;
+              &lt;/schema:additionalProperty&gt;
+            &lt;/schema:WebSite&gt;
+          &lt;/schema:isRelatedTo&gt;
+          &lt;schema:isRelatedTo&gt;
+            &lt;schema:WebSite&gt;
+              &lt;schema:url&gt;https://longtermcare.or.kr&lt;/schema:url&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;장기요양보험&lt;/schema:name&gt;
+              &lt;schema:additionalProperty&gt;
+                &lt;schema:PropertyValue&gt;
+                  &lt;schema:name xml:lang=&quot;ko&quot;&gt;relationshipType&lt;/schema:name&gt;
+                  &lt;schema:value&gt;NextStageResource&lt;/schema:value&gt;
+                &lt;/schema:PropertyValue&gt;
+              &lt;/schema:additionalProperty&gt;
+            &lt;/schema:WebSite&gt;
+          &lt;/schema:isRelatedTo&gt;
+        &lt;/schema:WebSite&gt;
+      &lt;/schema:item&gt;
+    &lt;/schema:ListItem&gt;
+  &lt;/schema:itemListElement&gt;
+&lt;/schema:ItemList&gt;</pre>
+        </div>
+      </div>
+
+      <div class="sample-panel" id="sample-panel-2">
+        <div class="code-block tall">
+          <div class="code-bar">
+            <span>samples/sample_02_facility.xml</span>
+            <a href="samples/sample_02_facility.xml" download>다운로드 ⬇</a>
+          </div>
+          <pre>&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;UTF-8&#x27; standalone=&#x27;no&#x27;?&gt;
+&lt;schema:ItemList xmlns:schema=&quot;https://schema.org/&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:schemaLocation=&quot;https://schema.org/ https://sanmaloo612.github.io/demcare-metadata-schema/schema/demcare.xsd&quot;&gt;
+  &lt;schema:name xml:lang=&quot;ko&quot;&gt;DEMCARE 샘플 레코드 — 종로구치매안심센터 (시설)&lt;/schema:name&gt;
+  &lt;schema:description xml:lang=&quot;ko&quot;&gt;치매 보호자 지원 정보 메타데이터 스키마(DEMCARE)의 단일 레코드 예시. 이 문서는 schema/demcare.xsd 에 대해 유효성 검증됨.&lt;/schema:description&gt;
+  &lt;schema:itemListElement&gt;
+    &lt;schema:ListItem&gt;
+      &lt;schema:position&gt;3&lt;/schema:position&gt;
+      &lt;schema:item&gt;
+        &lt;schema:LocalBusiness&gt;
+          &lt;schema:additionalType&gt;Facility&lt;/schema:additionalType&gt;
+          &lt;schema:name xml:lang=&quot;ko&quot;&gt;서울특별시 종로구치매안심센터&lt;/schema:name&gt;
+          &lt;schema:publisher&gt;
+            &lt;schema:GovernmentOrganization&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;서울특별시 종로구&lt;/schema:name&gt;
+              &lt;schema:parentOrganization&gt;
+                &lt;schema:Organization&gt;
+                  &lt;schema:name xml:lang=&quot;ko&quot;&gt;보건복지부&lt;/schema:name&gt;
+                &lt;/schema:Organization&gt;
+              &lt;/schema:parentOrganization&gt;
+            &lt;/schema:GovernmentOrganization&gt;
+          &lt;/schema:publisher&gt;
+          &lt;schema:dateModified&gt;2024-03-01&lt;/schema:dateModified&gt;
+          &lt;schema:additionalProperty&gt;
+            &lt;schema:PropertyValue&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;dementiaType&lt;/schema:name&gt;
+              &lt;schema:propertyID&gt;http://purl.obolibrary.org/obo/DOID_1059&lt;/schema:propertyID&gt;
+              &lt;schema:value&gt;DOID:1059&lt;/schema:value&gt;
+              &lt;schema:valueReference xml:lang=&quot;ko&quot;&gt;치매 유형 전반&lt;/schema:valueReference&gt;
+            &lt;/schema:PropertyValue&gt;
+          &lt;/schema:additionalProperty&gt;
+          &lt;schema:additionalProperty&gt;
+            &lt;schema:PropertyValue&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;careStage&lt;/schema:name&gt;
+              &lt;schema:value&gt;AllStages&lt;/schema:value&gt;
+            &lt;/schema:PropertyValue&gt;
+          &lt;/schema:additionalProperty&gt;
+          &lt;schema:audience&gt;
+            &lt;schema:Audience&gt;
+              &lt;schema:audienceType&gt;Caregiver&lt;/schema:audienceType&gt;
+            &lt;/schema:Audience&gt;
+          &lt;/schema:audience&gt;
+          &lt;schema:audience&gt;
+            &lt;schema:Audience&gt;
+              &lt;schema:audienceType&gt;Patient&lt;/schema:audienceType&gt;
+            &lt;/schema:Audience&gt;
+          &lt;/schema:audience&gt;
+          &lt;schema:audience&gt;
+            &lt;schema:Audience&gt;
+              &lt;schema:audienceType&gt;GeneralPublic&lt;/schema:audienceType&gt;
+            &lt;/schema:Audience&gt;
+          &lt;/schema:audience&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;Counseling&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;CognitiveTraining&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;ShortTermCare&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;PsychologicalSupport&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;FacilityInformation&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;schema:address&gt;
+            &lt;schema:PostalAddress&gt;
+              &lt;schema:streetAddress xml:lang=&quot;ko&quot;&gt;삼봉로 43 (종로구보건소 내)&lt;/schema:streetAddress&gt;
+              &lt;schema:addressLocality xml:lang=&quot;ko&quot;&gt;종로구&lt;/schema:addressLocality&gt;
+              &lt;schema:addressRegion xml:lang=&quot;ko&quot;&gt;서울특별시&lt;/schema:addressRegion&gt;
+              &lt;schema:postalCode&gt;03153&lt;/schema:postalCode&gt;
+              &lt;schema:addressCountry&gt;KR&lt;/schema:addressCountry&gt;
+            &lt;/schema:PostalAddress&gt;
+          &lt;/schema:address&gt;
+          &lt;schema:openingHours&gt;Mo-Fr 09:00-18:00&lt;/schema:openingHours&gt;
+          &lt;schema:eligibility xml:lang=&quot;ko&quot;&gt;종로구 거주 치매 환자 및 보호자; 조기검진은 만 60세 이상 누구나&lt;/schema:eligibility&gt;
+          &lt;schema:priceSpecification&gt;
+            &lt;schema:PriceSpecification&gt;
+              &lt;schema:price&gt;0&lt;/schema:price&gt;
+              &lt;schema:priceCurrency&gt;KRW&lt;/schema:priceCurrency&gt;
+              &lt;schema:description xml:lang=&quot;ko&quot;&gt;Free (무료 — 공공 서비스)&lt;/schema:description&gt;
+            &lt;/schema:PriceSpecification&gt;
+          &lt;/schema:priceSpecification&gt;
+          &lt;!-- 요소 13: 긴급 대응 지침 --&gt;
+          &lt;schema:additionalProperty&gt;
+            &lt;schema:PropertyValue&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;emergencyGuidance&lt;/schema:name&gt;
+              &lt;schema:propertyID&gt;WanderingResponse&lt;/schema:propertyID&gt;
+              &lt;schema:value xml:lang=&quot;ko&quot;&gt;배회 대응&lt;/schema:value&gt;
+              &lt;schema:description xml:lang=&quot;ko&quot;&gt;치매안심센터 긴급콜 연계&lt;/schema:description&gt;
+            &lt;/schema:PropertyValue&gt;
+          &lt;/schema:additionalProperty&gt;
+          &lt;schema:additionalProperty&gt;
+            &lt;schema:PropertyValue&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;emergencyGuidance&lt;/schema:name&gt;
+              &lt;schema:propertyID&gt;MissingPerson&lt;/schema:propertyID&gt;
+              &lt;schema:value xml:lang=&quot;ko&quot;&gt;실종 신고&lt;/schema:value&gt;
+              &lt;schema:description xml:lang=&quot;ko&quot;&gt;경찰청 182 연계&lt;/schema:description&gt;
+            &lt;/schema:PropertyValue&gt;
+          &lt;/schema:additionalProperty&gt;
+          &lt;schema:isRelatedTo&gt;
+            &lt;schema:WebSite&gt;
+              &lt;schema:url&gt;https://ansim.nid.or.kr&lt;/schema:url&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;중앙치매센터 치매안심센터 찾기&lt;/schema:name&gt;
+              &lt;schema:additionalProperty&gt;
+                &lt;schema:PropertyValue&gt;
+                  &lt;schema:name xml:lang=&quot;ko&quot;&gt;relationshipType&lt;/schema:name&gt;
+                  &lt;schema:value&gt;NextStageResource&lt;/schema:value&gt;
+                &lt;/schema:PropertyValue&gt;
+              &lt;/schema:additionalProperty&gt;
+            &lt;/schema:WebSite&gt;
+          &lt;/schema:isRelatedTo&gt;
+          &lt;schema:isRelatedTo&gt;
+            &lt;schema:WebSite&gt;
+              &lt;schema:url&gt;https://longtermcare.or.kr&lt;/schema:url&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;장기요양보험 신청&lt;/schema:name&gt;
+              &lt;schema:additionalProperty&gt;
+                &lt;schema:PropertyValue&gt;
+                  &lt;schema:name xml:lang=&quot;ko&quot;&gt;relationshipType&lt;/schema:name&gt;
+                  &lt;schema:value&gt;NextStageResource&lt;/schema:value&gt;
+                &lt;/schema:PropertyValue&gt;
+              &lt;/schema:additionalProperty&gt;
+            &lt;/schema:WebSite&gt;
+          &lt;/schema:isRelatedTo&gt;
+        &lt;/schema:LocalBusiness&gt;
+      &lt;/schema:item&gt;
+    &lt;/schema:ListItem&gt;
+  &lt;/schema:itemListElement&gt;
+&lt;/schema:ItemList&gt;</pre>
+        </div>
+      </div>
+
+      <div class="sample-panel" id="sample-panel-3">
+        <div class="code-block tall">
+          <div class="code-bar">
+            <span>samples/sample_03_support_group.xml</span>
+            <a href="samples/sample_03_support_group.xml" download>다운로드 ⬇</a>
+          </div>
+          <pre>&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;UTF-8&#x27; standalone=&#x27;no&#x27;?&gt;
+&lt;schema:ItemList xmlns:schema=&quot;https://schema.org/&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot; xsi:schemaLocation=&quot;https://schema.org/ https://sanmaloo612.github.io/demcare-metadata-schema/schema/demcare.xsd&quot;&gt;
+  &lt;schema:name xml:lang=&quot;ko&quot;&gt;DEMCARE 샘플 레코드 — 마음이음 자조모임 (자조모임)&lt;/schema:name&gt;
+  &lt;schema:description xml:lang=&quot;ko&quot;&gt;치매 보호자 지원 정보 메타데이터 스키마(DEMCARE)의 단일 레코드 예시. 이 문서는 schema/demcare.xsd 에 대해 유효성 검증됨.&lt;/schema:description&gt;
+  &lt;schema:itemListElement&gt;
+    &lt;schema:ListItem&gt;
+      &lt;schema:position&gt;4&lt;/schema:position&gt;
+      &lt;schema:item&gt;
+        &lt;!-- SupportGroup → schema:Organization + additionalType --&gt;
+        &lt;schema:Organization&gt;
+          &lt;schema:additionalType&gt;SupportGroup&lt;/schema:additionalType&gt;
+          &lt;schema:name xml:lang=&quot;ko&quot;&gt;서울시 치매가족 보호자 자조모임 ‘마음이음’&lt;/schema:name&gt;
+          &lt;schema:publisher&gt;
+            &lt;schema:Organization&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;서울특별시광역치매센터&lt;/schema:name&gt;
+              &lt;schema:description xml:lang=&quot;ko&quot;&gt;서울시 위탁, 분당서울대학교병원 운영&lt;/schema:description&gt;
+            &lt;/schema:Organization&gt;
+          &lt;/schema:publisher&gt;
+          &lt;schema:datePublished&gt;2024-01-01&lt;/schema:datePublished&gt;
+          &lt;schema:additionalProperty&gt;
+            &lt;schema:PropertyValue&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;dementiaType&lt;/schema:name&gt;
+              &lt;schema:propertyID&gt;http://purl.obolibrary.org/obo/DOID_1059&lt;/schema:propertyID&gt;
+              &lt;schema:value&gt;DOID:1059&lt;/schema:value&gt;
+              &lt;schema:valueReference xml:lang=&quot;ko&quot;&gt;치매 유형 전반&lt;/schema:valueReference&gt;
+            &lt;/schema:PropertyValue&gt;
+          &lt;/schema:additionalProperty&gt;
+          &lt;schema:additionalProperty&gt;
+            &lt;schema:PropertyValue&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;careStage&lt;/schema:name&gt;
+              &lt;schema:value&gt;EarlyStage&lt;/schema:value&gt;
+            &lt;/schema:PropertyValue&gt;
+          &lt;/schema:additionalProperty&gt;
+          &lt;schema:additionalProperty&gt;
+            &lt;schema:PropertyValue&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;careStage&lt;/schema:name&gt;
+              &lt;schema:value&gt;MiddleStage&lt;/schema:value&gt;
+            &lt;/schema:PropertyValue&gt;
+          &lt;/schema:additionalProperty&gt;
+          &lt;schema:audience&gt;
+            &lt;schema:Audience&gt;
+              &lt;schema:audienceType&gt;Caregiver&lt;/schema:audienceType&gt;
+            &lt;/schema:Audience&gt;
+          &lt;/schema:audience&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;SelfHelpGroup&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;PsychologicalSupport&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;schema:availableService&gt;
+            &lt;schema:Service&gt;
+              &lt;schema:serviceType&gt;Counseling&lt;/schema:serviceType&gt;
+            &lt;/schema:Service&gt;
+          &lt;/schema:availableService&gt;
+          &lt;schema:address&gt;
+            &lt;schema:PostalAddress&gt;
+              &lt;schema:streetAddress xml:lang=&quot;ko&quot;&gt;을지로 39 서울특별시청 시민청 내&lt;/schema:streetAddress&gt;
+              &lt;schema:addressLocality xml:lang=&quot;ko&quot;&gt;중구&lt;/schema:addressLocality&gt;
+              &lt;schema:addressRegion xml:lang=&quot;ko&quot;&gt;서울특별시&lt;/schema:addressRegion&gt;
+              &lt;schema:addressCountry&gt;KR&lt;/schema:addressCountry&gt;
+              &lt;schema:description xml:lang=&quot;ko&quot;&gt;온라인 병행 운영&lt;/schema:description&gt;
+            &lt;/schema:PostalAddress&gt;
+          &lt;/schema:address&gt;
+          &lt;schema:openingHours&gt;Mo 14:00-16:00&lt;/schema:openingHours&gt;
+          &lt;schema:description xml:lang=&quot;ko&quot;&gt;격주 운영, 온라인 동시 진행&lt;/schema:description&gt;
+          &lt;schema:eligibility xml:lang=&quot;ko&quot;&gt;서울시 거주 치매 환자 보호자 (장기요양등급 무관); 사전 신청 필요&lt;/schema:eligibility&gt;
+          &lt;schema:priceSpecification&gt;
+            &lt;schema:PriceSpecification&gt;
+              &lt;schema:price&gt;0&lt;/schema:price&gt;
+              &lt;schema:priceCurrency&gt;KRW&lt;/schema:priceCurrency&gt;
+              &lt;schema:description xml:lang=&quot;ko&quot;&gt;Free (무료)&lt;/schema:description&gt;
+            &lt;/schema:PriceSpecification&gt;
+          &lt;/schema:priceSpecification&gt;
+          &lt;!-- 요소 14: 구성원 — schema:Organization 하위에서 schema:member 직접 사용 --&gt;
+          &lt;schema:member&gt;
+            &lt;schema:OrganizationRole&gt;
+              &lt;schema:roleName&gt;CaregiverMember&lt;/schema:roleName&gt;
+              &lt;schema:description xml:lang=&quot;ko&quot;&gt;보호자 회원&lt;/schema:description&gt;
+            &lt;/schema:OrganizationRole&gt;
+          &lt;/schema:member&gt;
+          &lt;schema:member&gt;
+            &lt;schema:OrganizationRole&gt;
+              &lt;schema:roleName&gt;FacilitatorMember&lt;/schema:roleName&gt;
+              &lt;schema:description xml:lang=&quot;ko&quot;&gt;서울시광역치매센터 전문 상담사 포함&lt;/schema:description&gt;
+            &lt;/schema:OrganizationRole&gt;
+          &lt;/schema:member&gt;
+          &lt;schema:isRelatedTo&gt;
+            &lt;schema:WebSite&gt;
+              &lt;schema:url&gt;https://seouldementia.or.kr&lt;/schema:url&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;서울특별시광역치매센터&lt;/schema:name&gt;
+              &lt;schema:additionalProperty&gt;
+                &lt;schema:PropertyValue&gt;
+                  &lt;schema:name xml:lang=&quot;ko&quot;&gt;relationshipType&lt;/schema:name&gt;
+                  &lt;schema:value&gt;SupplementaryResource&lt;/schema:value&gt;
+                &lt;/schema:PropertyValue&gt;
+              &lt;/schema:additionalProperty&gt;
+            &lt;/schema:WebSite&gt;
+          &lt;/schema:isRelatedTo&gt;
+          &lt;schema:isRelatedTo&gt;
+            &lt;schema:LocalBusiness&gt;
+              &lt;schema:name xml:lang=&quot;ko&quot;&gt;서울특별시 종로구치매안심센터&lt;/schema:name&gt;
+              &lt;schema:additionalProperty&gt;
+                &lt;schema:PropertyValue&gt;
+                  &lt;schema:name xml:lang=&quot;ko&quot;&gt;relationshipType&lt;/schema:name&gt;
+                  &lt;schema:value&gt;NextStageResource&lt;/schema:value&gt;
+                &lt;/schema:PropertyValue&gt;
+              &lt;/schema:additionalProperty&gt;
+            &lt;/schema:LocalBusiness&gt;
+          &lt;/schema:isRelatedTo&gt;
+        &lt;/schema:Organization&gt;
+      &lt;/schema:item&gt;
+    &lt;/schema:ListItem&gt;
+  &lt;/schema:itemListElement&gt;
+&lt;/schema:ItemList&gt;</pre>
+        </div>
+      </div>
+      function showSample(n) {
+        document.querySelectorAll('.sample-tab-btn').forEach((b, i) => b.classList.toggle('active', i === n-1));
+        document.querySelectorAll('.sample-panel').forEach((p, i) => p.classList.toggle('active', i === n-1));
+      }
+    </script>
+
+  </main>
+</div>
+</body>
+</html>

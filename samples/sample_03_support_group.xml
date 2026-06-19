@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<schema:ItemList xmlns:schema="https://schema.org/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schema.org/ https://sanmaloo612.github.io/demcare-metadata-schema/schema/demcare.xsd">
+  <schema:name xml:lang="ko">DEMCARE 샘플 레코드 — 마음이음 자조모임 (자조모임)</schema:name>
+  <schema:description xml:lang="ko">치매 보호자 지원 정보 메타데이터 스키마(DEMCARE)의 단일 레코드 예시. 이 문서는 schema/demcare.xsd 에 대해 유효성 검증됨.</schema:description>
+  <schema:itemListElement>
+    <schema:ListItem>
+      <schema:position>4</schema:position>
+      <schema:item>
+        <!-- SupportGroup → schema:Organization + additionalType -->
+        <schema:Organization>
+          <schema:additionalType>SupportGroup</schema:additionalType>
+          <schema:name xml:lang="ko">서울시 치매가족 보호자 자조모임 ‘마음이음’</schema:name>
+          <schema:publisher>
+            <schema:Organization>
+              <schema:name xml:lang="ko">서울특별시광역치매센터</schema:name>
+              <schema:description xml:lang="ko">서울시 위탁, 분당서울대학교병원 운영</schema:description>
+            </schema:Organization>
+          </schema:publisher>
+          <schema:datePublished>2024-01-01</schema:datePublished>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">dementiaType</schema:name>
+              <schema:propertyID>http://purl.obolibrary.org/obo/DOID_1059</schema:propertyID>
+              <schema:value>DOID:1059</schema:value>
+              <schema:valueReference xml:lang="ko">치매 유형 전반</schema:valueReference>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>EarlyStage</schema:value>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>MiddleStage</schema:value>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:audience>
+            <schema:Audience>
+              <schema:audienceType>Caregiver</schema:audienceType>
+            </schema:Audience>
+          </schema:audience>
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>SelfHelpGroup</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>PsychologicalSupport</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>Counseling</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <schema:address>
+            <schema:PostalAddress>
+              <schema:streetAddress xml:lang="ko">을지로 39 서울특별시청 시민청 내</schema:streetAddress>
+              <schema:addressLocality xml:lang="ko">중구</schema:addressLocality>
+              <schema:addressRegion xml:lang="ko">서울특별시</schema:addressRegion>
+              <schema:addressCountry>KR</schema:addressCountry>
+              <schema:description xml:lang="ko">온라인 병행 운영</schema:description>
+            </schema:PostalAddress>
+          </schema:address>
+          <schema:openingHours>Mo 14:00-16:00</schema:openingHours>
+          <schema:description xml:lang="ko">격주 운영, 온라인 동시 진행</schema:description>
+          <schema:eligibility xml:lang="ko">서울시 거주 치매 환자 보호자 (장기요양등급 무관); 사전 신청 필요</schema:eligibility>
+          <schema:priceSpecification>
+            <schema:PriceSpecification>
+              <schema:price>0</schema:price>
+              <schema:priceCurrency>KRW</schema:priceCurrency>
+              <schema:description xml:lang="ko">Free (무료)</schema:description>
+            </schema:PriceSpecification>
+          </schema:priceSpecification>
+          <!-- 요소 14: 구성원 — schema:Organization 하위에서 schema:member 직접 사용 -->
+          <schema:member>
+            <schema:OrganizationRole>
+              <schema:roleName>CaregiverMember</schema:roleName>
+              <schema:description xml:lang="ko">보호자 회원</schema:description>
+            </schema:OrganizationRole>
+          </schema:member>
+          <schema:member>
+            <schema:OrganizationRole>
+              <schema:roleName>FacilitatorMember</schema:roleName>
+              <schema:description xml:lang="ko">서울시광역치매센터 전문 상담사 포함</schema:description>
+            </schema:OrganizationRole>
+          </schema:member>
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://seouldementia.or.kr</schema:url>
+              <schema:name xml:lang="ko">서울특별시광역치매센터</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>SupplementaryResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+          <schema:isRelatedTo>
+            <schema:LocalBusiness>
+              <schema:name xml:lang="ko">서울특별시 종로구치매안심센터</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:LocalBusiness>
+          </schema:isRelatedTo>
+        </schema:Organization>
+      </schema:item>
+    </schema:ListItem>
+  </schema:itemListElement>
+</schema:ItemList>

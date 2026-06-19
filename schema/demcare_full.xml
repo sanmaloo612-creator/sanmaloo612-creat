@@ -1,0 +1,777 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<!--치매 보호자 지원 정보 메타데이터 스키마 https://schema.org/--><schema:ItemList xmlns:schema="https://schema.org/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schema.org/ https://sanmaloo612.github.io/demcare-metadata-schema/schema/demcare.xsd">
+ 
+  <schema:name xml:lang="ko">치매 보호자 지원 정보 메타데이터 스키마</schema:name>
+  <schema:description xml:lang="ko">
+    치매 보호자 지원 정보 리소스를 Schema.org 표준 어휘만으로 기술한 메타데이터 스키마.
+    schema.org에 직접 대응하는 속성을 우선 사용하고,
+    도메인 특화 속성은 schema:additionalProperty(schema:PropertyValue)로 구조화함.
+  </schema:description>
+ 
+ 
+  <!-- ============================================================
+       1. 스키마 속성 정의 (Property Definitions)
+          — schema:DefinedTermSet으로 사용 속성 목록 선언
+  ============================================================ -->
+  <schema:about>
+    <schema:DefinedTermSet>
+      <schema:name xml:lang="ko">DEMCARE 스키마 사용 속성 목록</schema:name>
+ 
+      <!-- 요소 1: schema:additionalType (리소스 유형) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>1</schema:termCode>
+          <schema:name xml:lang="ko">리소스 유형</schema:name>
+          <schema:inDefinedTermSet>schema:additionalType</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">
+            치매 보호자 지원 정보 스키마 내 리소스의 유형 범주.
+            schema:additionalType을 사용하여 하위 유형을 URI 또는 문자열로 기술.
+          </schema:description>
+          <schema:value xml:lang="ko">필수(Mandatory), 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>InformationPlatform</schema:termCode><schema:name xml:lang="ko">온라인 정보 플랫폼</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>PublicService</schema:termCode><schema:name xml:lang="ko">공공 서비스</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Facility</schema:termCode><schema:name xml:lang="ko">시설</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>EducationalMaterial</schema:termCode><schema:name xml:lang="ko">교육 자료</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>VideoContent</schema:termCode><schema:name xml:lang="ko">영상 콘텐츠</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>LegalInformation</schema:termCode><schema:name xml:lang="ko">법률 정보</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>AssistiveDevice</schema:termCode><schema:name xml:lang="ko">보조기기</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>SupportGroup</schema:termCode><schema:name xml:lang="ko">자조모임</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 2: schema:name (제목) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>2</schema:termCode>
+          <schema:name xml:lang="ko">제목</schema:name>
+          <schema:inDefinedTermSet>schema:name</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">리소스의 공식 명칭 또는 제목. dc:title 대응.</schema:description>
+          <schema:value xml:lang="ko">필수(Mandatory), 반복 가능 (다국어 시 xml:lang 병기)</schema:value>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 3: schema:publisher (발행 기관) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>3</schema:termCode>
+          <schema:name xml:lang="ko">발행 기관</schema:name>
+          <schema:inDefinedTermSet>schema:publisher</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">리소스를 공식적으로 발행, 운영, 관리하는 기관. schema:Organization으로 구조화 권장.</schema:description>
+          <schema:value xml:lang="ko">필수(Mandatory), 반복 가능</schema:value>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 4: schema:dateModified / schema:datePublished (발행일/갱신일) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>4</schema:termCode>
+          <schema:name xml:lang="ko">발행일 / 갱신일</schema:name>
+          <schema:inDefinedTermSet>schema:dateModified, schema:datePublished</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">리소스의 최초 발행일(schema:datePublished) 또는 최종 갱신일(schema:dateModified). ISO 8601 형식.</schema:description>
+          <schema:value xml:lang="ko">권장(Recommended), 반복 가능</schema:value>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 5: schema:additionalProperty - dementiaType (치매 유형) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>5</schema:termCode>
+          <schema:name xml:lang="ko">치매 유형</schema:name>
+          <schema:inDefinedTermSet>schema:additionalProperty (name=dementiaType)</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">
+            리소스가 다루는 치매의 의학적 유형. schema:PropertyValue로 구조화하며,
+            propertyID에 DOID URI, value에 DOID 코드를 기재함.
+            값 표준으로 Disease Ontology(DOID)를 참조.
+          </schema:description>
+          <schema:value xml:lang="ko">권장(Recommended), 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>DOID:10652</schema:termCode><schema:name xml:lang="ko">알츠하이머병 치매</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>DOID:8774</schema:termCode><schema:name xml:lang="ko">혈관성 치매</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>DOID:9255</schema:termCode><schema:name xml:lang="ko">전두측두엽 치매</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>DOID:12217</schema:termCode><schema:name xml:lang="ko">루이체 치매</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>DOID:1059</schema:termCode><schema:name xml:lang="ko">치매 유형 전반</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 6: schema:additionalProperty - careStage (돌봄 단계) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>6</schema:termCode>
+          <schema:name xml:lang="ko">돌봄 단계 / 치매 진행 단계</schema:name>
+          <schema:inDefinedTermSet>schema:additionalProperty (name=careStage)</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">리소스가 적용 가능한 치매 진행 단계. schema:PropertyValue로 구조화.</schema:description>
+          <schema:value xml:lang="ko">권장(Recommended), 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>PreDementia</schema:termCode><schema:name xml:lang="ko">경도인지장애 / 전단계 (CDR 0.5)</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>EarlyStage</schema:termCode><schema:name xml:lang="ko">경증 치매 (CDR 1)</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>MiddleStage</schema:termCode><schema:name xml:lang="ko">중등도 치매 (CDR 2)</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>LateStage</schema:termCode><schema:name xml:lang="ko">중증 치매 (CDR 3)</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>AllStages</schema:termCode><schema:name xml:lang="ko">전 단계 공통</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 7: schema:audience (이용 대상) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>7</schema:termCode>
+          <schema:name xml:lang="ko">이용 대상</schema:name>
+          <schema:inDefinedTermSet>schema:audience</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">리소스의 주요 이용 대상. schema:Audience 타입으로 기술.</schema:description>
+          <schema:value xml:lang="ko">필수(Mandatory), 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Caregiver</schema:termCode><schema:name xml:lang="ko">보호자 / 가족 돌봄자</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Patient</schema:termCode><schema:name xml:lang="ko">치매 환자</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>CareProfessional</schema:termCode><schema:name xml:lang="ko">전문 요양인</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>MedicalProfessional</schema:termCode><schema:name xml:lang="ko">의료 전문가</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>GeneralPublic</schema:termCode><schema:name xml:lang="ko">일반 시민</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>LegalProfessional</schema:termCode><schema:name xml:lang="ko">법률 전문가</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 8: schema:availableService (제공 서비스 유형) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>8</schema:termCode>
+          <schema:name xml:lang="ko">제공 서비스 유형</schema:name>
+          <schema:inDefinedTermSet>schema:availableService</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">리소스를 통해 제공되거나 연계되는 서비스의 유형.</schema:description>
+          <schema:value xml:lang="ko">권장(Recommended), 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Counseling</schema:termCode><schema:name xml:lang="ko">상담</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Education</schema:termCode><schema:name xml:lang="ko">교육</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>ShortTermCare</schema:termCode><schema:name xml:lang="ko">단기 보호</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>CognitiveTraining</schema:termCode><schema:name xml:lang="ko">인지훈련</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>LegalSupport</schema:termCode><schema:name xml:lang="ko">법률 지원</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>WelfareDeviceRental</schema:termCode><schema:name xml:lang="ko">복지용구 대여</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>PsychologicalSupport</schema:termCode><schema:name xml:lang="ko">심리지원</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>FacilityInformation</schema:termCode><schema:name xml:lang="ko">시설 정보 제공</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>SelfHelpGroup</schema:termCode><schema:name xml:lang="ko">자조모임 지원</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>OnlineCommunity</schema:termCode><schema:name xml:lang="ko">온라인 커뮤니티</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 9: schema:address + schema:PostalAddress (시설 주소) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>9</schema:termCode>
+          <schema:name xml:lang="ko">시설 주소</schema:name>
+          <schema:inDefinedTermSet>schema:address (schema:PostalAddress 인스턴스화)</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">
+            시설 또는 기관의 물리적 주소. schema:PostalAddress 타입으로 구조화.
+            하위 속성: schema:streetAddress, schema:addressLocality,
+                       schema:addressRegion, schema:postalCode, schema:addressCountry
+          </schema:description>
+          <schema:value xml:lang="ko">조건부 필수 — Facility 또는 PublicService 유형인 경우, 반복 가능</schema:value>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 10: schema:openingHours (운영 시간) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>10</schema:termCode>
+          <schema:name xml:lang="ko">운영 시간</schema:name>
+          <schema:inDefinedTermSet>schema:openingHours</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">서비스 운영 요일 및 시간. 형식: Mo-Fr 09:00-18:00</schema:description>
+          <schema:value xml:lang="ko">조건부 권장 — Facility 또는 PublicService 유형, 반복 가능</schema:value>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 11: schema:eligibility (이용 자격 요건) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>11</schema:termCode>
+          <schema:name xml:lang="ko">이용 자격 요건</schema:name>
+          <schema:inDefinedTermSet>schema:eligibility</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">서비스 이용을 위해 신청자가 충족해야 하는 자격 조건.</schema:description>
+          <schema:value xml:lang="ko">권장(Recommended), 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Grade1</schema:termCode><schema:name xml:lang="ko">장기요양 1등급</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Grade2</schema:termCode><schema:name xml:lang="ko">장기요양 2등급</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Grade3</schema:termCode><schema:name xml:lang="ko">장기요양 3등급</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Grade4</schema:termCode><schema:name xml:lang="ko">장기요양 4등급</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Grade5</schema:termCode><schema:name xml:lang="ko">장기요양 5등급</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>GradeCognitive</schema:termCode><schema:name xml:lang="ko">인지지원등급</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>NotRequired</schema:termCode><schema:name xml:lang="ko">자격 요건 없음</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 12: schema:priceSpecification + schema:PriceSpecification (비용 정보) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>12</schema:termCode>
+          <schema:name xml:lang="ko">본인 부담금 / 비용 정보</schema:name>
+          <schema:inDefinedTermSet>schema:priceSpecification (schema:PriceSpecification 인스턴스화)</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">
+            서비스 이용 시 발생하는 비용. schema:PriceSpecification 클래스를 인스턴스화하여
+            schema:price, schema:priceCurrency, schema:eligibleCustomerType을 하위 속성으로 기술.
+          </schema:description>
+          <schema:value xml:lang="ko">권장(Recommended), 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>Free</schema:termCode><schema:name xml:lang="ko">무료</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>IncomeBasedVariation</schema:termCode><schema:name xml:lang="ko">소득계층별 차등</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>StandardRate</schema:termCode><schema:name xml:lang="ko">법정 기본 부담률</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 13: schema:additionalProperty - emergencyGuidance (긴급 대응 지침) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>13</schema:termCode>
+          <schema:name xml:lang="ko">긴급 대응 지침</schema:name>
+          <schema:inDefinedTermSet>schema:additionalProperty (name=emergencyGuidance)</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">
+            위기 상황(배회, 낙상, 실종 등) 발생 시 보호자가 취해야 할 행동 지침.
+            schema:PropertyValue로 구조화하며, 상황 유형(propertyID)과
+            긴급 연락처(value), 지침 URL(url)을 기재.
+          </schema:description>
+          <schema:value xml:lang="ko">선택(Optional), 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>WanderingResponse</schema:termCode><schema:name xml:lang="ko">배회 대응</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>FallResponse</schema:termCode><schema:name xml:lang="ko">낙상 대응</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>AgitationResponse</schema:termCode><schema:name xml:lang="ko">흥분·폭력 행동 대응</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>MissingPerson</schema:termCode><schema:name xml:lang="ko">실종 신고</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>MedicalEmergency</schema:termCode><schema:name xml:lang="ko">의료 응급</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 14: schema:member (네트워크 구성원) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>14</schema:termCode>
+          <schema:name xml:lang="ko">네트워크 구성원</schema:name>
+          <schema:inDefinedTermSet>schema:member</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">
+            자조모임·돌봄 네트워크의 구성원 관계 기술.
+            schema:Organization 또는 schema:SportsOrganization 하위에서 사용.
+            구성원은 schema:Person 또는 schema:OrganizationRole로 기술.
+          </schema:description>
+          <schema:value xml:lang="ko">조건부 권장 — SupportGroup 유형 리소스에만 적용, 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>CaregiverMember</schema:termCode><schema:name xml:lang="ko">보호자 회원</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>ProfessionalVolunteer</schema:termCode><schema:name xml:lang="ko">전문 자원봉사자</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>DementiaPartner</schema:termCode><schema:name xml:lang="ko">치매파트너</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>FacilitatorMember</schema:termCode><schema:name xml:lang="ko">자조모임 진행자</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+      <!-- 요소 15: schema:isRelatedTo / schema:relatedLink (연관 리소스) -->
+      <schema:hasDefinedTerm>
+        <schema:DefinedTerm>
+          <schema:termCode>15</schema:termCode>
+          <schema:name xml:lang="ko">연관 리소스</schema:name>
+          <schema:inDefinedTermSet>schema:isRelatedTo, schema:relatedLink</schema:inDefinedTermSet>
+          <schema:description xml:lang="ko">
+            현재 리소스와 의미적으로 연계된 다른 리소스.
+            단순 URL 링크는 schema:relatedLink,
+            구조화된 관계 기술은 schema:isRelatedTo + schema:additionalProperty(name=relationshipType)로 기술.
+          </schema:description>
+          <schema:value xml:lang="ko">선택(Optional), 반복 가능</schema:value>
+          <schema:suggestedAnswer>
+            <schema:DefinedTermSet>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>NextStageResource</schema:termCode><schema:name xml:lang="ko">다음 단계 연계</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>SupplementaryResource</schema:termCode><schema:name xml:lang="ko">보충 자료</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>EmergencyResource</schema:termCode><schema:name xml:lang="ko">긴급 상황 연계</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+              <schema:hasDefinedTerm><schema:DefinedTerm><schema:termCode>LegalReference</schema:termCode><schema:name xml:lang="ko">법적 근거</schema:name></schema:DefinedTerm></schema:hasDefinedTerm>
+            </schema:DefinedTermSet>
+          </schema:suggestedAnswer>
+        </schema:DefinedTerm>
+      </schema:hasDefinedTerm>
+ 
+    </schema:DefinedTermSet>
+  </schema:about>
+ 
+ 
+  <!-- ============================================================
+       2. 예시 레코드 (Instance Records)
+  ============================================================ -->
+ 
+  <!-- 예시 레코드 1: 중앙치매센터 치매대백과 -->
+  <schema:itemListElement>
+    <schema:ListItem>
+      <schema:position>1</schema:position>
+      <schema:item>
+        <schema:WebSite>
+          <!-- 요소 1: 리소스 유형 -->
+          <schema:additionalType>InformationPlatform</schema:additionalType>
+ 
+          <!-- 요소 2: 제목 -->
+          <schema:name xml:lang="ko">치매대백과 (치매 정보 아카이브)</schema:name>
+ 
+          <!-- 요소 3: 발행 기관 -->
+          <schema:publisher>
+            <schema:Organization>
+              <schema:name xml:lang="ko">국립중앙의료원 중앙치매센터</schema:name>
+              <schema:parentOrganization>
+                <schema:Organization>
+                  <schema:name xml:lang="ko">보건복지부</schema:name>
+                </schema:Organization>
+              </schema:parentOrganization>
+            </schema:Organization>
+          </schema:publisher>
+ 
+          <!-- 요소 4: 갱신일 -->
+          <schema:dateModified>2024-01</schema:dateModified>
+ 
+          <!-- 요소 5: 치매 유형 -->
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">dementiaType</schema:name>
+              <schema:propertyID>http://purl.obolibrary.org/obo/DOID_1059</schema:propertyID>
+              <schema:value>DOID:1059</schema:value>
+              <schema:valueReference xml:lang="ko">치매 유형 전반</schema:valueReference>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+ 
+          <!-- 요소 6: 돌봄 단계 -->
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>AllStages</schema:value>
+              <schema:valueReference xml:lang="ko">전 단계 공통</schema:valueReference>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+ 
+          <!-- 요소 7: 이용 대상 -->
+          <schema:audience><schema:Audience><schema:audienceType>Caregiver</schema:audienceType></schema:Audience></schema:audience>
+          <schema:audience><schema:Audience><schema:audienceType>Patient</schema:audienceType></schema:Audience></schema:audience>
+          <schema:audience><schema:Audience><schema:audienceType>GeneralPublic</schema:audienceType></schema:Audience></schema:audience>
+ 
+          <!-- 요소 8: 제공 서비스 유형 -->
+          <schema:availableService><schema:Service><schema:serviceType>FacilityInformation</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>Education</schema:serviceType></schema:Service></schema:availableService>
+ 
+          <!-- 요소 9: 주소 — 온라인 전용 -->
+          <schema:address xml:lang="ko">해당 없음 (온라인 전용 플랫폼)</schema:address>
+ 
+          <!-- 요소 10: 운영 시간 -->
+          <schema:openingHours>Mo-Su 00:00-23:59</schema:openingHours>
+ 
+          <!-- 요소 11: 이용 자격 -->
+          <schema:eligibility>NotRequired</schema:eligibility>
+ 
+          <!-- 요소 12: 비용 정보 -->
+          <schema:priceSpecification>
+            <schema:PriceSpecification>
+              <schema:price>0</schema:price>
+              <schema:priceCurrency>KRW</schema:priceCurrency>
+              <schema:description xml:lang="ko">Free (무료)</schema:description>
+            </schema:PriceSpecification>
+          </schema:priceSpecification>
+ 
+          <!-- 요소 13: 긴급 대응 지침 — 해당 없음 -->
+ 
+          <!-- 요소 14: 구성원 — 해당 없음 -->
+ 
+          <!-- 요소 15: 연관 리소스 -->
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://ansim.nid.or.kr</schema:url>
+              <schema:name xml:lang="ko">치매안심센터</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://longtermcare.or.kr</schema:url>
+              <schema:name xml:lang="ko">장기요양보험</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+        </schema:WebSite>
+      </schema:item>
+    </schema:ListItem>
+  </schema:itemListElement>
+ 
+ 
+  <!-- 예시 레코드 2: 치매안심센터 보호자 심리지원 힐링프로그램 -->
+  <schema:itemListElement>
+    <schema:ListItem>
+      <schema:position>2</schema:position>
+      <schema:item>
+        <schema:GovernmentService>
+          <schema:additionalType>PublicService</schema:additionalType>
+ 
+          <schema:name xml:lang="ko">치매안심센터 보호자 심리지원 힐링프로그램</schema:name>
+ 
+          <schema:publisher>
+            <schema:GovernmentOrganization>
+              <schema:name xml:lang="ko">치매안심센터 (전국 256개소)</schema:name>
+              <schema:parentOrganization>
+                <schema:Organization><schema:name xml:lang="ko">보건복지부</schema:name></schema:Organization>
+              </schema:parentOrganization>
+            </schema:GovernmentOrganization>
+          </schema:publisher>
+ 
+          <schema:datePublished>2024-01-01</schema:datePublished>
+ 
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">dementiaType</schema:name>
+              <schema:propertyID>http://purl.obolibrary.org/obo/DOID_1059</schema:propertyID>
+              <schema:value>DOID:1059</schema:value>
+              <schema:valueReference xml:lang="ko">치매 유형 전반</schema:valueReference>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+ 
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>EarlyStage</schema:value>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>MiddleStage</schema:value>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>LateStage</schema:value>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+ 
+          <schema:audience><schema:Audience><schema:audienceType>Caregiver</schema:audienceType></schema:Audience></schema:audience>
+ 
+          <schema:availableService><schema:Service><schema:serviceType>PsychologicalSupport</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>Counseling</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>SelfHelpGroup</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>Education</schema:serviceType></schema:Service></schema:availableService>
+ 
+          <schema:address>
+            <schema:PostalAddress>
+              <schema:addressLocality xml:lang="ko">전국 256개 치매안심센터</schema:addressLocality>
+              <schema:description xml:lang="ko">각 센터별 주소 상이 — ansim.nid.or.kr 참조</schema:description>
+            </schema:PostalAddress>
+          </schema:address>
+ 
+          <schema:openingHours>Mo-Fr 09:00-18:00</schema:openingHours>
+ 
+          <schema:eligibility xml:lang="ko">치매 환자를 돌보는 가족 보호자 (장기요양등급 무관)</schema:eligibility>
+ 
+          <schema:priceSpecification>
+            <schema:PriceSpecification>
+              <schema:price>0</schema:price>
+              <schema:priceCurrency>KRW</schema:priceCurrency>
+              <schema:description xml:lang="ko">Free (무료 — 공공 서비스)</schema:description>
+            </schema:PriceSpecification>
+          </schema:priceSpecification>
+ 
+          <!-- 요소 14: 구성원 — schema:Organization으로 그룹 선언 후 schema:member 귀속 -->
+          <schema:member>
+            <schema:Organization>
+              <schema:name xml:lang="ko">힐링프로그램 운영 그룹</schema:name>
+              <schema:member>
+                <schema:OrganizationRole>
+                  <schema:roleName>CaregiverMember</schema:roleName>
+                  <schema:description xml:lang="ko">보호자 회원</schema:description>
+                </schema:OrganizationRole>
+              </schema:member>
+              <schema:member>
+                <schema:OrganizationRole>
+                  <schema:roleName>FacilitatorMember</schema:roleName>
+                  <schema:description xml:lang="ko">자조모임 진행자 (DementiaPartner 자원봉사자 포함)</schema:description>
+                </schema:OrganizationRole>
+              </schema:member>
+            </schema:Organization>
+          </schema:member>
+ 
+          <schema:isRelatedTo>
+            <schema:WebPage>
+              <schema:url>https://ansim.nid.or.kr/content/content.aspx</schema:url>
+              <schema:name xml:lang="ko">힐링프로그램 상세 안내</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>SupplementaryResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebPage>
+          </schema:isRelatedTo>
+          <schema:isRelatedTo>
+            <schema:MedicalTest>
+              <schema:name xml:lang="ko">PHQ-9 우울척도 자가진단 도구</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>SupplementaryResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:MedicalTest>
+          </schema:isRelatedTo>
+        </schema:GovernmentService>
+      </schema:item>
+    </schema:ListItem>
+  </schema:itemListElement>
+ 
+ 
+  <!-- 예시 레코드 3: 서울특별시 종로구치매안심센터 -->
+  <schema:itemListElement>
+    <schema:ListItem>
+      <schema:position>3</schema:position>
+      <schema:item>
+        <schema:LocalBusiness>
+          <schema:additionalType>Facility</schema:additionalType>
+ 
+          <schema:name xml:lang="ko">서울특별시 종로구치매안심센터</schema:name>
+ 
+          <schema:publisher>
+            <schema:GovernmentOrganization>
+              <schema:name xml:lang="ko">서울특별시 종로구</schema:name>
+              <schema:parentOrganization>
+                <schema:Organization><schema:name xml:lang="ko">보건복지부</schema:name></schema:Organization>
+              </schema:parentOrganization>
+            </schema:GovernmentOrganization>
+          </schema:publisher>
+ 
+          <schema:dateModified>2024-03-01</schema:dateModified>
+ 
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">dementiaType</schema:name>
+              <schema:propertyID>http://purl.obolibrary.org/obo/DOID_1059</schema:propertyID>
+              <schema:value>DOID:1059</schema:value>
+              <schema:valueReference xml:lang="ko">치매 유형 전반</schema:valueReference>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+ 
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>AllStages</schema:value>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+ 
+          <schema:audience><schema:Audience><schema:audienceType>Caregiver</schema:audienceType></schema:Audience></schema:audience>
+          <schema:audience><schema:Audience><schema:audienceType>Patient</schema:audienceType></schema:Audience></schema:audience>
+          <schema:audience><schema:Audience><schema:audienceType>GeneralPublic</schema:audienceType></schema:Audience></schema:audience>
+ 
+          <schema:availableService><schema:Service><schema:serviceType>Counseling</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>CognitiveTraining</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>ShortTermCare</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>PsychologicalSupport</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>FacilityInformation</schema:serviceType></schema:Service></schema:availableService>
+ 
+          <schema:address>
+            <schema:PostalAddress>
+              <schema:streetAddress xml:lang="ko">삼봉로 43 (종로구보건소 내)</schema:streetAddress>
+              <schema:addressLocality xml:lang="ko">종로구</schema:addressLocality>
+              <schema:addressRegion xml:lang="ko">서울특별시</schema:addressRegion>
+              <schema:postalCode>03153</schema:postalCode>
+              <schema:addressCountry>KR</schema:addressCountry>
+            </schema:PostalAddress>
+          </schema:address>
+ 
+          <schema:openingHours>Mo-Fr 09:00-18:00</schema:openingHours>
+ 
+          <schema:eligibility xml:lang="ko">종로구 거주 치매 환자 및 보호자; 조기검진은 만 60세 이상 누구나</schema:eligibility>
+ 
+          <schema:priceSpecification>
+            <schema:PriceSpecification>
+              <schema:price>0</schema:price>
+              <schema:priceCurrency>KRW</schema:priceCurrency>
+              <schema:description xml:lang="ko">Free (무료 — 공공 서비스)</schema:description>
+            </schema:PriceSpecification>
+          </schema:priceSpecification>
+ 
+          <!-- 요소 13: 긴급 대응 지침 -->
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">emergencyGuidance</schema:name>
+              <schema:propertyID>WanderingResponse</schema:propertyID>
+              <schema:value xml:lang="ko">배회 대응</schema:value>
+              <schema:description xml:lang="ko">치매안심센터 긴급콜 연계</schema:description>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">emergencyGuidance</schema:name>
+              <schema:propertyID>MissingPerson</schema:propertyID>
+              <schema:value xml:lang="ko">실종 신고</schema:value>
+              <schema:description xml:lang="ko">경찰청 182 연계</schema:description>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+ 
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://ansim.nid.or.kr</schema:url>
+              <schema:name xml:lang="ko">중앙치매센터 치매안심센터 찾기</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://longtermcare.or.kr</schema:url>
+              <schema:name xml:lang="ko">장기요양보험 신청</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+        </schema:LocalBusiness>
+      </schema:item>
+    </schema:ListItem>
+  </schema:itemListElement>
+ 
+ 
+  <!-- 예시 레코드 4: 서울시 치매가족 보호자 자조모임 '마음이음' -->
+  <schema:itemListElement>
+    <schema:ListItem>
+      <schema:position>4</schema:position>
+      <schema:item>
+        <!-- SupportGroup → schema:Organization + additionalType -->
+        <schema:Organization>
+          <schema:additionalType>SupportGroup</schema:additionalType>
+ 
+          <schema:name xml:lang="ko">서울시 치매가족 보호자 자조모임 ‘마음이음’</schema:name>
+ 
+          <schema:publisher>
+            <schema:Organization>
+              <schema:name xml:lang="ko">서울특별시광역치매센터</schema:name>
+              <schema:description xml:lang="ko">서울시 위탁, 분당서울대학교병원 운영</schema:description>
+            </schema:Organization>
+          </schema:publisher>
+ 
+          <schema:datePublished>2024-01-01</schema:datePublished>
+ 
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">dementiaType</schema:name>
+              <schema:propertyID>http://purl.obolibrary.org/obo/DOID_1059</schema:propertyID>
+              <schema:value>DOID:1059</schema:value>
+              <schema:valueReference xml:lang="ko">치매 유형 전반</schema:valueReference>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+ 
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>EarlyStage</schema:value>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>MiddleStage</schema:value>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+ 
+          <schema:audience><schema:Audience><schema:audienceType>Caregiver</schema:audienceType></schema:Audience></schema:audience>
+ 
+          <schema:availableService><schema:Service><schema:serviceType>SelfHelpGroup</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>PsychologicalSupport</schema:serviceType></schema:Service></schema:availableService>
+          <schema:availableService><schema:Service><schema:serviceType>Counseling</schema:serviceType></schema:Service></schema:availableService>
+ 
+          <schema:address>
+            <schema:PostalAddress>
+              <schema:streetAddress xml:lang="ko">을지로 39 서울특별시청 시민청 내</schema:streetAddress>
+              <schema:addressLocality xml:lang="ko">중구</schema:addressLocality>
+              <schema:addressRegion xml:lang="ko">서울특별시</schema:addressRegion>
+              <schema:addressCountry>KR</schema:addressCountry>
+              <schema:description xml:lang="ko">온라인 병행 운영</schema:description>
+            </schema:PostalAddress>
+          </schema:address>
+ 
+          <schema:openingHours>Mo 14:00-16:00</schema:openingHours>
+          <schema:description xml:lang="ko">격주 운영, 온라인 동시 진행</schema:description>
+ 
+          <schema:eligibility xml:lang="ko">서울시 거주 치매 환자 보호자 (장기요양등급 무관); 사전 신청 필요</schema:eligibility>
+ 
+          <schema:priceSpecification>
+            <schema:PriceSpecification>
+              <schema:price>0</schema:price>
+              <schema:priceCurrency>KRW</schema:priceCurrency>
+              <schema:description xml:lang="ko">Free (무료)</schema:description>
+            </schema:PriceSpecification>
+          </schema:priceSpecification>
+ 
+          <!-- 요소 14: 구성원 — schema:Organization 하위에서 schema:member 직접 사용 -->
+          <schema:member>
+            <schema:OrganizationRole>
+              <schema:roleName>CaregiverMember</schema:roleName>
+              <schema:description xml:lang="ko">보호자 회원</schema:description>
+            </schema:OrganizationRole>
+          </schema:member>
+          <schema:member>
+            <schema:OrganizationRole>
+              <schema:roleName>FacilitatorMember</schema:roleName>
+              <schema:description xml:lang="ko">서울시광역치매센터 전문 상담사 포함</schema:description>
+            </schema:OrganizationRole>
+          </schema:member>
+ 
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://seouldementia.or.kr</schema:url>
+              <schema:name xml:lang="ko">서울특별시광역치매센터</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>SupplementaryResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+          <schema:isRelatedTo>
+            <schema:LocalBusiness>
+              <schema:name xml:lang="ko">서울특별시 종로구치매안심센터</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:LocalBusiness>
+          </schema:isRelatedTo>
+        </schema:Organization>
+      </schema:item>
+    </schema:ListItem>
+  </schema:itemListElement>
+ 
+</schema:ItemList>

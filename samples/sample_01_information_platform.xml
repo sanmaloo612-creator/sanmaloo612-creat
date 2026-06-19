@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<schema:ItemList xmlns:schema="https://schema.org/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schema.org/ https://sanmaloo612.github.io/demcare-metadata-schema/schema/demcare.xsd">
+  <schema:name xml:lang="ko">DEMCARE 샘플 레코드 — 치매대백과 (온라인 정보 플랫폼)</schema:name>
+  <schema:description xml:lang="ko">치매 보호자 지원 정보 메타데이터 스키마(DEMCARE)의 단일 레코드 예시. 이 문서는 schema/demcare.xsd 에 대해 유효성 검증됨.</schema:description>
+  <schema:itemListElement>
+    <schema:ListItem>
+      <schema:position>1</schema:position>
+      <schema:item>
+        <schema:WebSite>
+          <!-- 요소 1: 리소스 유형 -->
+          <schema:additionalType>InformationPlatform</schema:additionalType>
+          <!-- 요소 2: 제목 -->
+          <schema:name xml:lang="ko">치매대백과 (치매 정보 아카이브)</schema:name>
+          <!-- 요소 3: 발행 기관 -->
+          <schema:publisher>
+            <schema:Organization>
+              <schema:name xml:lang="ko">국립중앙의료원 중앙치매센터</schema:name>
+              <schema:parentOrganization>
+                <schema:Organization>
+                  <schema:name xml:lang="ko">보건복지부</schema:name>
+                </schema:Organization>
+              </schema:parentOrganization>
+            </schema:Organization>
+          </schema:publisher>
+          <!-- 요소 4: 갱신일 -->
+          <schema:dateModified>2024-01</schema:dateModified>
+          <!-- 요소 5: 치매 유형 -->
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">dementiaType</schema:name>
+              <schema:propertyID>http://purl.obolibrary.org/obo/DOID_1059</schema:propertyID>
+              <schema:value>DOID:1059</schema:value>
+              <schema:valueReference xml:lang="ko">치매 유형 전반</schema:valueReference>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <!-- 요소 6: 돌봄 단계 -->
+          <schema:additionalProperty>
+            <schema:PropertyValue>
+              <schema:name xml:lang="ko">careStage</schema:name>
+              <schema:value>AllStages</schema:value>
+              <schema:valueReference xml:lang="ko">전 단계 공통</schema:valueReference>
+            </schema:PropertyValue>
+          </schema:additionalProperty>
+          <!-- 요소 7: 이용 대상 -->
+          <schema:audience>
+            <schema:Audience>
+              <schema:audienceType>Caregiver</schema:audienceType>
+            </schema:Audience>
+          </schema:audience>
+          <schema:audience>
+            <schema:Audience>
+              <schema:audienceType>Patient</schema:audienceType>
+            </schema:Audience>
+          </schema:audience>
+          <schema:audience>
+            <schema:Audience>
+              <schema:audienceType>GeneralPublic</schema:audienceType>
+            </schema:Audience>
+          </schema:audience>
+          <!-- 요소 8: 제공 서비스 유형 -->
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>FacilityInformation</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <schema:availableService>
+            <schema:Service>
+              <schema:serviceType>Education</schema:serviceType>
+            </schema:Service>
+          </schema:availableService>
+          <!-- 요소 9: 주소 — 온라인 전용 -->
+          <schema:address xml:lang="ko">해당 없음 (온라인 전용 플랫폼)</schema:address>
+          <!-- 요소 10: 운영 시간 -->
+          <schema:openingHours>Mo-Su 00:00-23:59</schema:openingHours>
+          <!-- 요소 11: 이용 자격 -->
+          <schema:eligibility>NotRequired</schema:eligibility>
+          <!-- 요소 12: 비용 정보 -->
+          <schema:priceSpecification>
+            <schema:PriceSpecification>
+              <schema:price>0</schema:price>
+              <schema:priceCurrency>KRW</schema:priceCurrency>
+              <schema:description xml:lang="ko">Free (무료)</schema:description>
+            </schema:PriceSpecification>
+          </schema:priceSpecification>
+          <!-- 요소 13: 긴급 대응 지침 — 해당 없음 -->
+          <!-- 요소 14: 구성원 — 해당 없음 -->
+          <!-- 요소 15: 연관 리소스 -->
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://ansim.nid.or.kr</schema:url>
+              <schema:name xml:lang="ko">치매안심센터</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+          <schema:isRelatedTo>
+            <schema:WebSite>
+              <schema:url>https://longtermcare.or.kr</schema:url>
+              <schema:name xml:lang="ko">장기요양보험</schema:name>
+              <schema:additionalProperty>
+                <schema:PropertyValue>
+                  <schema:name xml:lang="ko">relationshipType</schema:name>
+                  <schema:value>NextStageResource</schema:value>
+                </schema:PropertyValue>
+              </schema:additionalProperty>
+            </schema:WebSite>
+          </schema:isRelatedTo>
+        </schema:WebSite>
+      </schema:item>
+    </schema:ListItem>
+  </schema:itemListElement>
+</schema:ItemList>
